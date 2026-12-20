@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Garderobe</title>
+<meta name="claude:search" content="Eine persönliche digitale Garderobe im Stil einer schlichten Mode-App. Alle Kleidungsstücke als flache Grafiken nach Kategorie, mit Detailansicht pro Teil und vorgeschlagenen Outfits aus den eigenen Teilen. Auch Wardrobe-App, Kleiderschrank-Organizer oder Outfit-Planer genannt.">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Garderobe">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f5f2">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1c1c1a;--muted:#8a8780;--line:#e8e5df;--soft:#efede8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:980px;margin:0 auto;padding:0 16px 100px}
+header{position:sticky;top:0;z-index:5;padding-top:calc(18px + env(safe-area-inset-top))!important;background:rgba(246,245,242,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:18px 0 10px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h1{font-size:28px;font-weight:600;letter-spacing:-.02em;margin:0}
+.meta{color:var(--muted);font-size:13px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:13.5px;cursor:pointer;min-height:38px;transition:background .15s,color .15s}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip span{opacity:.5;margin-left:4px}
+.chip:focus-visible,.tile:focus-visible,.tab:focus-visible,.ocard:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+<div class="app">
+<header>
+  <div class="top"><h1 id="title">Garderobe</h1><span class="meta" id="meta"></span></div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:8px}
+.tile{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;border:0;padding:0;background:none;cursor:pointer}
+.ph{aspect-ratio:4/5;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ph svg{width:90%;height:90%;transition:transform .3s;filter:drop-shadow(0 1.5px 2px rgba(0,0,0,.14))}
+.tile:hover .ph svg{transform:scale(1.04)}
+.tile .n{font-size:13.5px;font-weight:500;margin:8px 2px 0;line-height:1.3}
+.tile .s{font-size:12px;color:var(--muted);margin:2px 2px 0}
+.sec{font-size:13px;font-weight:600;color:var(--muted);margin:22px 2px 2px}
+.og{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:8px}
+.ocard{display:flex;flex-direction:row;align-items:stretch;gap:12px;justify-content:flex-start;background:var(--card);border-radius:18px;padding:10px;border:1px solid var(--line);cursor:pointer;text-align:left;width:100%}
+.col{display:grid;gap:6px}
+.col .ph{border-radius:10px}
+.col .ph svg{width:94%;height:94%}
+.ocard .n{font-weight:600;font-size:15px;margin:4px 2px 0}
+.fg{width:42%;max-width:170px;flex:none;background:linear-gradient(180deg,#f1efea,#e9e6df);border-radius:14px;display:flex;align-items:center;justify-content:center;padding:8px 0}
+.fg svg{width:92%;height:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}
+.oi{flex:1;min-width:0;display:flex;flex-direction:column}
+.bf{aspect-ratio:auto;height:min(52vh,420px);background:linear-gradient(180deg,#f1efea,#e9e6df)}
+.bf svg{height:94%;width:auto}
+.mf{aspect-ratio:3/5}.mf svg{height:94%;width:auto}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin:6px 4px 2px}
+.tag{font-size:11.5px;background:var(--soft);border-radius:999px;padding:3px 9px;color:#5c5a55}
+.hint{color:var(--muted);font-size:13px;margin:16px 2px 0}
+.stk{list-style:none;margin:10px 0 0;padding:0}
+.stk li{display:flex;align-items:center;gap:10px;padding:4px 0;border-top:1px solid var(--line)}
+.stk li:first-child{border-top:0}
+.stk .ph{width:38px;flex:none;border-radius:10px}
+.stk .r,.pieces .k{font-size:11.5px;color:var(--muted)}
+.stk .nm{font-size:12.5px;line-height:1.3}
+.bd{display:inline-block;font-size:10.5px;font-weight:600;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.bn{background:#e9efe6;color:#3d5a36}.bb{background:#efe9df;color:#7a5a40}
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 4px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.bc{flex:0 0 140px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
+.bc .ph{border-radius:10px}
+.bc b{font-size:13px;font-weight:600;margin:8px 2px 0;line-height:1.25}
+.bc span{font-size:12px;color:var(--muted);margin:3px 2px 0;line-height:1.3}
+.bc em{font-style:normal;font-size:12px;font-weight:600;margin:6px 2px 0}
+.stl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:8px}
+.stl .k{font-size:12px;color:var(--muted)}.stl .v{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:2px 0 10px}
+.sw{display:flex;gap:6px}.sw i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px;margin-top:6px}
+.ck{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.ck span:last-child{margin-left:auto;color:var(--muted);font-size:12.5px;text-align:right}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}.dot.ok{background:#7fa074}.dot.mid{background:#d0a85a}.dot.bad{background:#c0705f}
+.wf{display:flex;align-items:center;gap:8px;margin-top:6px}
+.wi{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center;font-size:12.5px}
+.wi .ph{border-radius:10px;margin-bottom:6px}
+.ar{color:var(--muted);font-size:18px}
+.out{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.ot{border:0;background:none;padding:0;cursor:pointer;text-align:left;font-size:11.5px;color:var(--muted);line-height:1.25}
+.ot .ph{border-radius:12px;margin-bottom:5px}
+.zl{font-weight:600;color:var(--ink);font-size:14px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin:12px 0}
+.seg button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font-size:13.5px;font-weight:500;color:var(--muted);cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.dim{opacity:.45}
+.studio{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:6px}
+@media(min-width:760px){.studio{grid-template-columns:320px minmax(0,1fr)}}
+.stage{background:linear-gradient(180deg,#f1efea,#e6e2da);border-radius:22px;display:flex;flex-direction:column;align-items:center;padding:14px 10px}
+@media(min-width:760px){.stage{position:sticky;top:120px;align-self:start}}
+.stage svg{height:min(46vh,420px);width:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.14))}
+.warn{font-size:12.5px;color:#8a5a1c;background:#f6ecd9;border-radius:999px;padding:5px 12px;margin-top:8px}
+.acts{display:flex;gap:8px;margin-top:10px}
+.pbtn{border:0;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.pbtn.dark{background:var(--ink);color:#fff}.pbtn.lite{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px 12px;margin-bottom:10px}
+.slot h4{margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.slot h4 span{color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.rail::-webkit-scrollbar{display:none}
+.pick{flex:0 0 62px;border:2px solid transparent;border-radius:14px;background:none;padding:0;cursor:pointer}
+.pick .ph{border-radius:12px}
+.pick[aria-pressed=true]{border-color:var(--ink)}
+.pick.none .ph{display:flex;align-items:center;justify-content:center;font-size:11.5px;color:var(--muted)}
+.del{border:0;background:none;color:var(--muted);font-size:12.5px;cursor:pointer;padding:6px 0;text-decoration:underline}
+.plus{font-size:11.5px;font-weight:600;color:#3d5a36;margin:4px 2px 0}
+.seas{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+button.bc{font:inherit;text-align:left;cursor:pointer}
+</style>
+<main id="view"></main>
+</div>
+
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;gap:2px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tab{border:0;background:none;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;min-height:44px;display:flex;align-items:center;gap:7px}
+.tab[aria-selected=true]{background:var(--soft);color:var(--ink)}
+.tab svg{width:18px;height:18px;flex:none}
+@media(max-width:560px){.tab{flex-direction:column;gap:2px;font-size:10.5px;padding:6px 4px;min-height:50px;flex:1}}
+</style>
+<nav class="tabs" role="tablist">
+  <button class="tab" role="tab" data-v="w" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a2 2 0 1 1 2 2c-1 .3-2 1-2 2l8.5 5.2c.9.6.5 2-.6 2H4.1c-1.1 0-1.5-1.4-.6-2L12 9"/></svg>Garderobe</button>
+  <button class="tab" role="tab" data-v="o" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="9" rx="2"/><rect x="3" y="14.5" width="18" height="6.5" rx="2"/></svg>Outfits</button>
+  <button class="tab" role="tab" data-v="b" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v10M7 12h10"/><circle cx="12" cy="12" r="9"/></svg>Studio</button>
+  <button class="tab" role="tab" data-v="i" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Inspiration</button>
+  <button class="tab" role="tab" data-v="s" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Stil</button>
+</nav>
+
+<style>
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92vh;border-radius:22px 22px 0 0;background:var(--card);color:var(--ink);overflow:auto}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+dialog::backdrop{background:rgba(20,20,18,.35)}
+.sheet{padding:14px 16px 24px;position:relative}
+.grab{width:38px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 12px}
+.close{position:absolute;right:14px;top:14px;border:0;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;z-index:2}
+.big{border-radius:16px}
+.big{aspect-ratio:auto;height:min(46vh,340px)}.big svg{width:76%;height:76%}
+.sheet h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:14px 2px 2px}
+.props{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 2px;font-size:14px}
+.props dt{color:var(--muted)}.props dd{margin:0}
+.note{background:#f4f1ea;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:8px}
+.mini button{border:0;padding:0;background:none;cursor:pointer;text-align:left}
+.mini .n{font-size:12.5px;margin:5px 2px 0;font-weight:500}
+.why{font-size:14px;margin:10px 2px;color:#45433f}
+.pieces{list-style:none;padding:0;margin:8px 0}
+.pieces li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.pieces li:first-child{border-top:0}
+.pieces .ph{width:48px;flex:none;border-radius:8px}
+.pieces .k{font-size:12px;color:var(--muted)}
+</style>
+<dialog id="sheet"><div class="sheet" id="sheetBody"></div></dialog>
+
+<script>
+{
+/* ---------- Teile ---------- */
+const CATS=[["jacken","Jacken"],["strick","Strick"],["hemden","Hemden"],["tshirts","Shirts"],["hosen","Hosen"],["jeans","Jeans"],["shorts","Shorts"],["schuhe","Schuhe"]];
+const I={
+ o1:{n:"Schwarze Wolljacke mit Stehkragen",c:"jacken",col:"#1f1f21",mat:"Wollmischung, Zip-Einsatz",sea:"Herbst, Winter",f:{k:"stand",L:214}},
+ o2:{n:"Hellgraue Woll-Zipjacke",c:"jacken",col:"#a8a6a2",mat:"Wollfilz",sea:"Herbst, Winter, Frühling",f:{k:"zip",L:188}},
+ o3:{n:"Anthrazit Strick-Overshirt mit Zip",c:"jacken",col:"#5e6165",mat:"Strick",sea:"Herbst, Winter",f:{k:"os",zip:1,pk:"chest",p:{t:"rib"}}},
+ o4:{n:"Camel Woll-Overshirt (COS)",c:"jacken",col:"#b28b63",mat:"Doppelseitige Wolle",sea:"Herbst, Winter",f:{k:"os",pk:"low"}},
+ o5:{n:"Khaki Overshirt",c:"jacken",col:"#b9b39c",mat:"Baumwolle",sea:"Frühling, Herbst",f:{k:"os",pk:"chest"}},
+ o7:{n:"Navy Overshirt (Public Tokyo)",c:"jacken",col:"#262d3e",mat:"Leichter Stoff, Made in Japan",sea:"Frühling, Herbst",f:{k:"os",pk:"low"}},
+ o6:{n:"Schwarzer Daunenmantel, lang",c:"jacken",col:"#1d1e20",mat:"Daune",sea:"Sehr kalte Tage",f:{k:"puffer",L:230},note:"Sehr warm. Für Tage unter null Grad, nicht fürs Büro, sonst schwitzt du drinnen."},
+
+ k1:{n:"Beiger Troyer mit Rippe",c:"strick",col:"#cdc4b6",mat:"Rippstrick, Half-Zip",sea:"Herbst, Winter",f:{k:"half",p:{t:"rib"}}},
+ k2:{n:"Grauer Zopfstrick-Cardigan (Massimo Dutti)",c:"strick",col:"#8c8d8f",mat:"Wolle, Zopfmuster",sea:"Herbst, Winter",f:{k:"card",cable:1}},
+ k3:{n:"Dunkelgrüner Strick-Zip mit Kragen (Arket)",c:"strick",col:"#2f4a3e",mat:"Wollstrick",sea:"Herbst, Winter",f:{k:"zipc"}},
+ k4:{n:"Cognac Merino-Pullover (Uniqlo)",c:"strick",col:"#9a6a35",mat:"Merino, fein",sea:"Ganzjährig",f:{k:"crew"}},
+ k5:{n:"Petrol Merino-Pullover (Massimo Dutti)",c:"strick",col:"#3e5a76",mat:"Merino, fein",sea:"Ganzjährig",f:{k:"crew"}},
+ k6:{n:"Anthrazit Strickpolo mit Knöpfen (Mango)",c:"strick",col:"#4d4e50",mat:"Wolle, Kaschmir",sea:"Herbst, Winter",f:{k:"polo"}},
+ k7:{n:"Braun melierter Grobstrick (Massimo Dutti)",c:"strick",col:"#8a7660",mat:"Grobstrick",sea:"Winter",f:{k:"crew",p:{t:"mar",c:"#3c3229"}}},
+ k8:{n:"Grauer Rollkragen",c:"strick",col:"#7b7c7e",mat:"Wolle",sea:"Herbst, Winter",f:{k:"turtle"}},
+ k9:{n:"Schwarzer Rollkragen",c:"strick",col:"#1f1f20",mat:"Feinstrick",sea:"Herbst, Winter",f:{k:"turtle"}},
+ k10:{n:"Anthrazit Pullover (Massimo Dutti)",c:"strick",col:"#4a4b4c",mat:"Wolle",sea:"Herbst, Winter",f:{k:"crew"}},
+ k11:{n:"Olivgrüner Wollpullover (Massimo Dutti)",c:"strick",col:"#535e3c",mat:"Wolle",sea:"Herbst, Winter",f:{k:"crew"}},
+ k12:{n:"Navy Pullover (Massimo Dutti)",c:"strick",col:"#1f2640",mat:"Wolle",sea:"Herbst, Winter",f:{k:"crew"}},
+ k13:{n:"Senfgelber Pullover (Massimo Dutti)",c:"strick",col:"#cdab3c",mat:"Wolle",sea:"Herbst, Winter",f:{k:"crew"}},
+ k14:{n:"Kobaltblauer Kaschmir-Pullover (Massimo Dutti)",c:"strick",col:"#2547c9",mat:"Kaschmir",sea:"Herbst, Winter",f:{k:"crew"}},
+ k15:{n:"Navy-grau gestreifter Pullover (Massimo Dutti)",c:"strick",col:"#1f2233",mat:"Feinstrick",sea:"Herbst, Frühling",f:{k:"crew",p:{t:"hs",w:16,s:8,c:"#9c9d9e"}}},
+ k17:{n:"Braun melierte Strickjacke mit Kragen",c:"strick",col:"#8f7f68",mat:"Strick, Knopfleiste, Taschen",sea:"Herbst, Frühling",f:{k:"kcard",p:{t:"mar",c:"#4a3f33"}}},
+ k16:{n:"Taupe Rippstrick-Pullover (Massimo Dutti)",c:"strick",col:"#8c8679",mat:"Rippstrick",sea:"Herbst, Winter",f:{k:"crew",p:{t:"rib"}}},
+
+ h1:{n:"Sandfarbenes Leinenhemd",c:"hemden",col:"#d9d1c2",mat:"Leinen",sea:"Sommer, Übergang",f:{k:"shirt"}},
+ h2:{n:"Hellblaues Leinenhemd, fein gestreift",c:"hemden",col:"#c0d2ec",mat:"Leinen, Button-down",sea:"Sommer, Übergang",f:{k:"shirt",bd:1,p:{t:"vs",w:4,s:1.2,c:"#f6f8fb"}}},
+ h3:{n:"Blau-weiss gestreiftes Leinenhemd, breit",c:"hemden",col:"#6f88b6",mat:"Leinen",sea:"Sommer",f:{k:"shirt",p:{t:"vs",w:14,s:5,c:"#f3f5f8"}}},
+ h4:{n:"Hellblau-weiss gestreiftes Leinenhemd",c:"hemden",col:"#8fa6d0",mat:"Leinen",sea:"Sommer",f:{k:"shirt",p:{t:"vs",w:7,s:2,c:"#f4f6fa"}},note:"Sehr ähnlich wie das fein gestreifte und das breit gestreifte Hemd. Kandidat zum Aussortieren."},
+ h5:{n:"Weisses Hemd mit Navy-Streifen (Massimo Dutti)",c:"hemden",col:"#f6f5f1",mat:"Baumwolle",sea:"Ganzjährig",f:{k:"shirt",p:{t:"vs",w:16,s:2.4,c:"#26355c"}}},
+ h6:{n:"Grün kariertes Hemd (Massimo Dutti)",c:"hemden",col:"#7d8a3e",mat:"Baumwolle",sea:"Übergang",f:{k:"shirt",p:{t:"ck",c:"#f1ecd8"}}},
+ h7:{n:"Navy Leinenhemd mit Nadelstreifen",c:"hemden",col:"#3e4b7c",mat:"Leinen",sea:"Sommer, Übergang",f:{k:"shirt",p:{t:"vs",w:10,s:.8,c:"#c9cfe0"}}},
+
+ h8:{n:"Chambray Kurzarmhemd",c:"hemden",col:"#7d93b3",mat:"Chambray, Brusttaschen",sea:"Sommer",f:{k:"shirt",short:1,pk:1}},
+ t1:{n:"Weisses T-Shirt",c:"tshirts",col:"#f4f3ef",mat:"Baumwolle",sea:"Ganzjährig",f:{k:"tee"}},
+ t2:{n:"Schwarzes T-Shirt",c:"tshirts",col:"#2a2b2a",mat:"Baumwolle",sea:"Ganzjährig",f:{k:"tee"}},
+ t3:{n:"Weisses Longsleeve",c:"tshirts",col:"#f4f3ef",mat:"Baumwolle",sea:"Ganzjährig",f:{k:"tee",ls:1}},
+ t4:{n:"Schwarzes Longsleeve",c:"tshirts",col:"#2a2b2a",mat:"Baumwolle",sea:"Ganzjährig",f:{k:"tee",ls:1}},
+
+ p1:{n:"Anthrazit melierte Hose mit Kordelzug",c:"hosen",col:"#525254",mat:"Strick-Jersey",sea:"Herbst, Winter",f:{k:"draw",p:{t:"mar",c:"#3a3a3b"}}},
+ p2:{n:"Schwarze Bundfaltenhose, elegant",c:"hosen",col:"#232427",mat:"Stoff mit Bügelfalte",sea:"Ganzjährig",f:{k:"trouser",wide:1,pleat:1,crease:1}},
+ p3:{n:"Schwarze Hose mit Gummizug, casual",c:"hosen",col:"#2b2c2c",mat:"Weicher Stoff, Kordelzug",sea:"Ganzjährig",f:{k:"draw"}},
+ p4:{n:"Beige Leinenhose",c:"hosen",col:"#e3ddc8",mat:"Leinen",sea:"Sommer",f:{k:"elastic",cuff:1},note:"Ähnlich wie die beige Chino. Wenn du reduzieren willst, reicht eine von beiden."},
+ p5:{n:"Weisse Leinenhose",c:"hosen",col:"#f2f0ea",mat:"Leinen",sea:"Sommer",f:{k:"elastic",wide:1}},
+ p6:{n:"Beige Chino",c:"hosen",col:"#d5c29e",mat:"Baumwolle",sea:"Sommer, Übergang",f:{k:"trouser",wide:1,cuff:1}},
+ p7:{n:"Taupe Hose mit Gummizug",c:"hosen",col:"#8b7d66",mat:"Baumwolle",sea:"Übergang",f:{k:"elastic",wide:1}},
+ p8:{n:"Graue Stoffhose",c:"hosen",col:"#8b8c8e",mat:"Stoff",sea:"Ganzjährig",f:{k:"trouser",pleat:1}},
+ j1:{n:"Helle Jeans (Massimo Dutti)",c:"jeans",col:"#b5c9df",mat:"Denim",sea:"Ganzjährig",f:{k:"jeans",wide:1,cuff:1}},
+ j2:{n:"Verwaschene Jeans, graublau",c:"jeans",col:"#8c9fb5",mat:"Denim",sea:"Ganzjährig",f:{k:"jeans"}},
+ j3:{n:"Mittelblaue Jeans",c:"jeans",col:"#4f6e98",mat:"Denim",sea:"Ganzjährig",f:{k:"jeans"}},
+ z1:{n:"Schwarze Chelsea Boots",c:"schuhe",col:"#202022",mat:"Leder, Profilsohle",sea:"Herbst, Winter",f:{k:"chelsea",sole:"#1a1a1b"}},
+ z2:{n:"Schwarze Leder-Sneaker (Gore-Tex)",c:"schuhe",col:"#1e1e20",mat:"Glattleder, wasserdicht",sea:"Herbst, Winter, Regen",f:{k:"leather",sole:"#1a1a1b"},note:"Praktisch bei Regen, wirkt aber eher wie ein Bequemschuh. Für den Quiet-Luxury-Look ersetzen Loafers oder Ledersneaker ihn im Alltag."},
+ z3:{n:"Schwarze Sneaker, Wildleder (Adidas)",c:"schuhe",col:"#232325",mat:"Wildleder, Mesh",sea:"Ganzjährig",f:{k:"suede",sole:"#26262a",chunky:1}},
+ z4:{n:"Schwarze Sneaker, weisse Sohle (Adidas)",c:"schuhe",col:"#202022",mat:"Wildleder, Mesh",sea:"Ganzjährig",f:{k:"suede",sole:"#f3f2ee",band:"#f3f2ee",chunky:1},note:"Sportlicher Look mit dicker weisser Sohle. Kandidat zum Aussortieren."},
+ z5:{n:"Schwarze Sneaker, weisse Sohle (Nike SB)",c:"schuhe",col:"#232325",mat:"Canvas-Mesh",sea:"Frühling, Sommer",f:{k:"slim",sole:"#f3f2ee",band:"#f3f2ee",lace:"#f3f2ee"},note:"Eher Skater-Look. Kandidat zum Aussortieren."},
+ z6:{n:"Weisse Sneaker (Nike SB)",c:"schuhe",col:"#eeeeec",mat:"Mesh",sea:"Frühling, Sommer",f:{k:"slim",sole:"#fafaf8",band:"#1f1f20",lace:"#e2e2df"}},
+ s1:{n:"Beige Leinen-Shorts",c:"shorts",col:"#cfc6b3",mat:"Leinen, Kordelzug",sea:"Sommer",f:{k:"draw",shorts:1}}
+};
+
+/* ---------- Outfits: o Jacke, t Oberteil, u darunter, b Hose ---------- */
+const O=[
+ {n:"Camel und Schwarz",s:{o:"o4",t:"k9",b:"p8",f:"z1"},tags:["Winter","Büro"],why:"Wolle über feinem Rollkragen. Drei ruhige Töne."},
+ {n:"Grau in Grau",s:{o:"o3",t:"k8",b:"p2",f:"z1"},tags:["Winter","Büro"],why:"Ton in Ton, Strick über Rollkragen, elegante Hose."},
+ {n:"Troyer und Schwarz",s:{t:"k1",b:"p2",f:"z1"},tags:["Winter","Abend"],why:"Heller Troyer zu schwarzer Hose. Starker Kontrast, ganz ruhig."},
+ {n:"Navy klassisch",s:{t:"k12",u:"h5",b:"p8",f:"z1"},tags:["Winter","Büro"],why:"Kragen raus, Navy und Grau."},
+ {n:"Wochenende Grobstrick",s:{t:"k7",b:"j3",f:"z3"},tags:["Winter","Freizeit"],why:"Grober Strick allein getragen, ohne Jacke darüber."},
+ {n:"Anthrazit entspannt",s:{t:"k10",u:"t1",b:"p3",f:"z3"},tags:["Winter","Freizeit"],why:"Weisser T-Shirt-Rand unter Anthrazit, dazu die casual Hose."},
+ {n:"Kalter Tag",s:{o:"o6",t:"k8",b:"j3",f:"z1"},tags:["Winter","Freizeit"],why:"Daunenmantel nur bei Minusgraden, darunter nur ein Rollkragen."},
+ {n:"Navy und Beige",s:{o:"o7",t:"t1",b:"p6",f:"z6"},tags:["Übergang","Freizeit"],why:"Leichtes Overshirt über T-Shirt. Dünn auf dünn."},
+ {n:"Grau und Schwarz",s:{o:"o2",t:"t4",b:"p2",f:"z1"},tags:["Übergang","Abend"],why:"Helle Jacke über schwarzem Longsleeve."},
+ {n:"Camel und Denim",s:{o:"o4",t:"t3",b:"j3",f:"z3"},tags:["Übergang","Freizeit"],why:"Camel über weissem Longsleeve, dazu Jeans."},
+ {n:"Strickpolo",s:{t:"k6",b:"p6",f:"z1"},tags:["Übergang","Büro"],why:"Anthrazit und Beige. Polo-Kragen wirkt gehoben."},
+ {n:"Zopfstrick",s:{t:"k2",u:"t1",b:"j1",f:"z3"},tags:["Übergang","Freizeit"],why:"Cardigan zu, weisses T-Shirt im Ausschnitt, helle Jeans."},
+ {n:"Cognac Akzent",s:{t:"k4",b:"j3",f:"z1"},tags:["Übergang","Freizeit"],why:"Eine warme Farbe, alles andere ruhig."},
+ {n:"Khaki und Denim",s:{o:"o5",t:"t3",b:"j3",f:"z3"},tags:["Übergang","Freizeit"],why:"Leichtes Khaki über weissem Longsleeve."},
+ {n:"Riviera",s:{t:"h3",b:"p5",f:"z6"},tags:["Sommer","Freizeit"],why:"Blau-weiss gestreift zu weissem Leinen."},
+ {n:"Navy Leinen",s:{t:"h7",b:"p6",f:"z6"},tags:["Sommer","Freizeit"],why:"Dunkles Leinen zu Beige. Ärmel locker krempeln."},
+ {n:"Sand und Shorts",s:{t:"h1",b:"s1",f:"z6"},tags:["Sommer","Freizeit"],why:"Ton in Ton Sand, Leinenhemd locker zu Shorts."},
+ {n:"Button-down",s:{t:"h2",b:"p8",f:"z6"},tags:["Sommer","Büro"],why:"Hellblau und Grau, Hemd eingesteckt.",tuck:1},
+ {n:"Kontrast",s:{t:"h5",b:"p2",f:"z1"},tags:["Übergang","Büro"],why:"Weiss mit Navy-Streifen zu schwarzer Hose.",tuck:1}
+];
+
+/* ---------- Grafik ---------- */
+const shade=(h,a)=>{const n=parseInt(h.slice(1),16),c=v=>Math.max(0,Math.min(255,v+a));return"#"+((1<<24)+(c(n>>16)<<16)+(c((n>>8)&255)<<8)+c(n&255)).toString(16).slice(1)};
+const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000};
+const det=c=>shade(c,lum(c)<70?46:-38);
+const ST='stroke="rgba(0,0,0,.24)" stroke-width="1.3" stroke-linejoin="round"';
+const MIR='transform="translate(200,0) scale(-1,1)"';
+const two=(d,a)=>`<path d="${d}" ${a}/><path d="${d}" ${a} ${MIR}/>`;
+let uid=0;
+function pat(id,p,c){
+  if(!p) return "";
+  const d=shade(c,lum(c)<70?18:-16);
+  if(p.t==="vs") return `<pattern id="${id}" width="${p.w}" height="10" patternUnits="userSpaceOnUse"><rect width="${p.w}" height="10" fill="${c}"/><rect width="${p.s}" height="10" fill="${p.c}"/></pattern>`;
+  if(p.t==="hs") return `<pattern id="${id}" width="10" height="${p.w}" patternUnits="userSpaceOnUse"><rect width="10" height="${p.w}" fill="${c}"/><rect width="10" height="${p.s}" fill="${p.c}"/></pattern>`;
+  if(p.t==="ck") return `<pattern id="${id}" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="${c}"/><rect width="4.5" height="9" fill="${p.c}" opacity=".5"/><rect width="9" height="4.5" fill="${p.c}" opacity=".5"/></pattern>`;
+  if(p.t==="rib") return `<pattern id="${id}" width="5" height="10" patternUnits="userSpaceOnUse"><rect width="5" height="10" fill="${c}"/><rect width="1.4" height="10" fill="${d}"/></pattern>`;
+  if(p.t==="mar") return `<pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="${c}"/><circle cx="1.5" cy="1.5" r="1.2" fill="${p.c}"/><circle cx="4.5" cy="4.3" r="1" fill="${shade(c,28)}"/></pattern>`;
+  return "";
+}
+const wrap=s=>`<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}</svg>`;
+
+function top(it){
+  const f=it.f,c=it.col,id="g"+(uid++),ds=det(c),fill=f.p?`url(#${id})`:c;
+  const knit=["crew","turtle","mock","half","zipc","polo","card","kcard"].includes(f.k), tee=f.k==="tee", shirt=f.k==="shirt";
+  const L=tee?196:206;
+  let s=`<defs>${pat(id,f.p,c)}</defs>`;
+  const sl=((tee&&!f.ls)||f.short)?"M58,44 L34,58 L42,98 L62,90Z":"M58,44 L38,54 L20,196 L42,200 L62,96Z";
+  s+=two(sl,`fill="${fill}" ${ST}`);
+  s+=`<path d="M84,34 Q100,40 116,34 L113,30 Q100,35 87,30Z" fill="${shade(c,lum(c)<70?20:-30)}"/>`;
+  const hem=shirt?`L145,${L} Q100,${L+12} 55,${L}`:`L145,${L} L55,${L}`;
+  s+=`<path d="M58,44 L84,34 Q100,${shirt?40:46} 116,34 L142,44 ${hem}Z" fill="${fill}" ${ST}/>`;
+  if(knit){
+    s+=`<path d="M55.4,${L-12} L144.6,${L-12} L145,${L} L55,${L}Z" fill="${ds}" opacity=".45"/>`;
+    s+=two("M21.2,184 L42.6,188 L42,200 L20,196Z",`fill="${ds}" opacity=".45"`);
+  }
+  if(shirt&&!f.short){
+    s+=two("M21.2,184 L42.6,188 L42,200 L20,196Z",`fill="${fill}" stroke="${ds}" stroke-width="1"`);
+  }
+  if(shirt){
+    s+=`<path d="M100,46 L100,${L+5}" stroke="${ds}" stroke-width="1.2"/>`;
+    if(f.pk) s+=two("M66,78 L90,78 L90,104 L66,104Z M66,78 L90,78 L90,86 L66,86Z",`fill="none" stroke="${shade(c,40)}" stroke-width="1.1"`);
+    for(let y=72;y<L;y+=26) s+=`<circle cx="103" cy="${y}" r="2.2" fill="#fff" stroke="${ds}" stroke-width=".8"/>`;
+    s+=two("M84,34 L100,48 L92,64 L71,45Z",`fill="${fill}" stroke="${ds}" stroke-width="1.1"`);
+    if(f.bd) s+=`<circle cx="80" cy="50" r="1.6" fill="#fff" stroke="${ds}" stroke-width=".6"/><circle cx="120" cy="50" r="1.6" fill="#fff" stroke="${ds}" stroke-width=".6"/>`;
+  }
+  if(tee) s+=`<path d="M84,34 Q100,49 116,34" fill="none" stroke="${ds}" stroke-width="3.5"/>`;
+  if(f.k==="crew") s+=`<path d="M84,34 Q100,51 116,34" fill="none" stroke="${ds}" stroke-width="6" stroke-linecap="round"/>`;
+  if(f.k==="turtle") s+=`<rect x="82" y="8" width="36" height="32" rx="8" fill="${shade(c,lum(c)<70?14:-8)}" ${ST}/><path d="M83,22 Q100,26 117,22" fill="none" stroke="${ds}" stroke-width="1.2" opacity=".7"/>`;
+  if(f.k==="half"){
+    s+=`<path d="M81,16 L119,16 L121,40 Q100,46 79,40Z" fill="${fill}" stroke="${ds}" stroke-width="1"/>`;
+    s+=`<path d="M100,18 L100,88" stroke="#9a9a98" stroke-width="2.2"/><rect x="97.5" y="40" width="5" height="10" rx="1.5" fill="#8a8a88"/>`;
+  }
+  if(f.k==="zipc"){
+    s+=`<path d="M100,46 L100,${L}" stroke="#c4c4c2" stroke-width="2.6"/><rect x="97" y="52" width="6" height="12" rx="1.5" fill="#bdbdbb"/>`;
+    s+=two("M84,32 Q98,44 99,48 L90,66 Q76,56 70,44Z",`fill="${shade(c,6)}" stroke="${ds}" stroke-width="1.1"`);
+  }
+  if(f.k==="polo"){
+    s+=`<rect x="95" y="44" width="10" height="46" rx="2" fill="${shade(c,-8)}" stroke="${ds}" stroke-width=".8"/>`;
+    [56,70,84].forEach(y=>s+=`<circle cx="100" cy="${y}" r="2.4" fill="#2a3442"/>`);
+    s+=two("M84,32 Q98,44 99,48 L90,64 Q76,56 70,44Z",`fill="${c}" stroke="${ds}" stroke-width="1.1"`);
+  }
+  if(f.k==="card"){
+    s+=`<path d="M86,36 L100,112 L114,36Z" fill="${shade(c,-38)}"/>`;
+    s+=`<path d="M86,35 L100,112 L114,35" fill="none" stroke="${ds}" stroke-width="7" stroke-linejoin="round"/>`;
+    s+=`<path d="M100,112 L100,${L}" stroke="${ds}" stroke-width="2"/>`;
+    for(let y=124;y<L-10;y+=22) s+=`<circle cx="104" cy="${y}" r="2.8" fill="#1d1d1e"/>`;
+  }
+  if(f.k==="kcard"){
+    s+=`<path d="M100,46 L100,${L}" stroke="${ds}" stroke-width="1.4"/>`;
+    for(let y=62;y<L-8;y+=28) s+=`<circle cx="104" cy="${y}" r="3" fill="#1d1d1e"/>`;
+    s+=two(`M62,${L-64} L90,${L-64} L90,${L-26} L62,${L-26}Z`,`fill="none" stroke="${ds}" stroke-width="1.3"`);
+    s+=two("M84,32 L100,46 L92,66 L70,44Z",`fill="${fill}" stroke="${ds}" stroke-width="1.2"`);
+  }
+  if(f.cable){
+    let g="";
+    (f.k==="card"?[66,80,120,134]:[70,84,118,132]).forEach(x=>{for(let y=62;y<L-16;y+=14){g+=`M${x-5},${y} C${x+5},${y+4} ${x+5},${y+10} ${x-5},${y+14} `;}});
+    s+=`<path d="${g}" fill="none" stroke="${ds}" stroke-width="1.8" opacity=".75"/>`;
+  }
+  return wrap(s);
+}
+
+function jacket(it){
+  const f=it.f,c=it.col,id="g"+(uid++),ds=det(c),fill=f.p?`url(#${id})`:c,L=f.L||212;
+  const sl=f.vest?"M0,0":`M56,42 L34,54 L18,${L-10} L42,${L-6} L62,100Z`;
+  const body=`M56,42 L84,30 L116,30 L144,42 L148,${L} L52,${L}Z`;
+  let s=`<defs>${pat(id,f.p,c)}<clipPath id="c${id}"><path d="${body}"/><path d="${sl}"/><path d="${sl}" ${MIR}/></clipPath></defs>`;
+  s+=two(sl,`fill="${fill}" ${ST}`);
+  s+=`<path d="M84,30 Q100,36 116,30 L113,26 Q100,31 87,26Z" fill="${shade(c,-30)}"/>`;
+  s+=`<path d="${body}" fill="${fill}" ${ST}/>`;
+  if(!f.vest) s+=two(`M19,${L-22} L42.8,${L-18} L42,${L-6} L18,${L-10}Z`,`fill="${shade(c,lum(c)<70?10:-10)}" opacity=".8"`);
+  if(f.k==="os"){
+    s+=`<path d="M100,40 L100,${L}" stroke="${ds}" stroke-width="1.4"/>`;
+    if(f.zip) s+=`<path d="M100,44 L100,${L}" stroke="#bdbdbb" stroke-width="2.4"/><rect x="97" y="50" width="6" height="12" rx="1.5" fill="#b0b0ae"/>`;
+    else for(let y=64;y<L-6;y+=30) s+=`<circle cx="104" cy="${y}" r="3" fill="${shade(c,-45)}"/>`;
+    if(f.pk==="chest") s+=two(`M64,78 L92,78 L92,104 L64,104Z M64,78 L92,78 L92,88 L78,92 L64,88Z`,`fill="none" stroke="${ds}" stroke-width="1.2"`);
+    if(f.pk==="low") s+=two(`M60,${L-66} L92,${L-66} L92,${L-20} L60,${L-20}Z`,`fill="none" stroke="${ds}" stroke-width="1.3"`)+two(`M60,${L-66} L92,${L-66}`,`stroke="${ds}" stroke-width="3"`);
+    s+=two("M84,30 L100,44 L93,66 L68,44Z",`fill="${fill}" stroke="${ds}" stroke-width="1.2"`);
+  }
+  if(f.k==="zip"){
+    s+=`<path d="M100,42 L100,${L}" stroke="#d2d2d0" stroke-width="2.4"/><rect x="97" y="48" width="6" height="12" rx="1.5" fill="#c4c4c2"/>`;
+    s+=two(`M66,${L-60} L74,${L-26}`,`stroke="${ds}" stroke-width="1.6"`);
+    s+=`<path d="M52.4,${L-12} L147.6,${L-12} L148,${L} L52,${L}Z" fill="${ds}" opacity=".35"/>`;
+    s+=two("M84,30 L100,44 L93,64 L68,44Z",`fill="${c}" stroke="${ds}" stroke-width="1.2"`);
+  }
+  if(f.k==="stand"){
+    s+=`<path d="M100,40 L100,${L}" stroke="#6a6a6a" stroke-width="2"/>`;
+    s+=`<path d="M110,40 L110,${L}" stroke="${ds}" stroke-width="1.2"/>`;
+    for(let y=70;y<L-10;y+=34) s+=`<circle cx="114" cy="${y}" r="3.4" fill="#3a3a3c"/>`;
+    s+=two(`M64,${L-70} L70,${L-34}`,`stroke="${ds}" stroke-width="1.6"`);
+    s+=`<rect x="78" y="12" width="44" height="28" rx="5" fill="${shade(c,10)}" ${ST}/><circle cx="108" cy="20" r="2.4" fill="#b8b8b6"/><circle cx="115" cy="26" r="2.4" fill="#b8b8b6"/>`;
+  }
+  if(f.k==="coat"){
+    s+=`<path d="M100,40 L100,${L}" stroke="${ds}" stroke-width="1.3"/>`;
+    for(let y=104;y<170;y+=34){ s+=`<circle cx="106" cy="${y}" r="3.2" fill="${shade(c,-40)}"/>`; if(f.db) s+=`<circle cx="122" cy="${y}" r="3.2" fill="${shade(c,-40)}"/>`; }
+    s+=two(`M64,${L-96} L88,${L-96}`,`stroke="${ds}" stroke-width="2.4"`);
+    s+=two("M84,30 L100,46 L100,100 L74,58 L68,44Z",`fill="${shade(c,-8)}" stroke="${ds}" stroke-width="1.3"`);
+  }
+  if(f.k==="puffer"){
+    let g="";for(let y=66;y<L;y+=24) g+=`M0,${y} L200,${y+6} `;
+    s+=`<g clip-path="url(#c${id})"><path d="${g}" stroke="${shade(c,32)}" stroke-width="1.4" fill="none"/></g>`;
+    s+=`<path d="M100,40 L100,${L}" stroke="${shade(c,30)}" stroke-width="1.4"/>`;
+    for(let y=70;y<L;y+=34) s+=`<circle cx="104" cy="${y}" r="2.6" fill="#55565a"/>`;
+    s+=`<rect x="76" y="10" width="48" height="30" rx="9" fill="${shade(c,8)}" ${ST}/><path d="M78,24 L122,24" stroke="${shade(c,30)}" stroke-width="1.2"/>`;
+  }
+  return wrap(s);
+}
+
+function pants(it){
+  const f=it.f,c=it.col,id="g"+(uid++),ds=det(c),fill=f.p?`url(#${id})`:c,w=f.shorts?8:f.wide?6:0,L=f.shorts?150:228;
+  let s=`<defs>${pat(id,f.p,c)}</defs>`;
+  s+=`<path d="M62,18 L138,18 L143,72 L${148+w},${L} L103,${L} L100,94 L97,${L} L${52-w},${L} L57,72Z" fill="${fill}" ${ST}/>`;
+  if(f.k==="jeans"){
+    s+=`<ellipse cx="78" cy="128" rx="13" ry="42" fill="#fff" opacity=".09"/><ellipse cx="122" cy="128" rx="13" ry="42" fill="#fff" opacity=".09"/>`;
+  }
+  const band=f.k==="draw"||f.k==="elastic"?14:12;
+  s+=`<path d="M62,18 L138,18 L138.8,${18+band} L61.2,${18+band}Z" fill="${shade(c,lum(c)<70?12:-12)}" ${ST}/>`;
+  if(f.k==="draw"||f.k==="elastic"){
+    let g="";for(let x=66;x<136;x+=4) g+=`M${x},20 L${x},${16+band} `;
+    s+=`<path d="${g}" stroke="${ds}" stroke-width=".8" opacity=".6"/>`;
+  }
+  if(f.k==="draw") s+=`<path d="M98,26 Q92,44 89,58 M102,26 Q108,44 111,58" stroke="#1d1d1e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(f.k==="elastic") s+=`<circle cx="100" cy="25" r="2.6" fill="${shade(c,-40)}"/>`;
+  if(f.k==="trouser"||f.k==="jeans") [68,88,112,132].forEach(x=>s+=`<rect x="${x-2}" y="15" width="4" height="${band+4}" rx="1" fill="${shade(c,lum(c)<70?18:-18)}"/>`);
+  if(f.k!=="jeans"){
+    s+=two(`M64,${18+band} L75,64`,`stroke="${ds}" stroke-width="1.4"`);
+    s+=two(`M77,80 L${76-w/2},${L-2}`,`stroke="${ds}" stroke-width="1" opacity=".55"`);
+    s+=`<path d="M100,${20+band} L100,72 Q100,80 94,82" fill="none" stroke="${ds}" stroke-width="1.2"/>`;
+    if(f.k==="trouser") s+=`<circle cx="100" cy="24" r="2.2" fill="${shade(c,-40)}"/>`;
+  }
+  if(f.pleat) s+=two(`M86,30 L88,56`,`stroke="${ds}" stroke-width="1.2"`);
+  if(f.crease) s+=two(`M77,34 L${76-w/2},${L-2}`,`stroke="${shade(c,70)}" stroke-width="1.6"`);
+  if(f.k==="jeans"){
+    const st=`stroke="#c99a4f" stroke-width="1" stroke-dasharray="2.4 1.8" fill="none"`;
+    s+=two("M82,30 Q78,56 58,62",st);
+    s+=two("M82,30 Q78,56 58,62",`stroke="${ds}" stroke-width="1.2" fill="none"`);
+    s+=`<path d="M120,34 L132,34 L132,46" ${st}/>`;
+    s+=`<path d="M106,30 L106,70 Q106,78 98,80" ${st}/><path d="M100,30 L100,74" stroke="${ds}" stroke-width="1.2"/>`;
+    s+=`<circle cx="100" cy="24" r="3" fill="#b08d57"/>`;
+    s+=`<path d="M57,72 L${52-w},${L} M143,72 L${148+w},${L}" ${st}/>`;
+  }
+  if(f.cuff) s+=`<path d="M${52-w+.3},${L-14} L97,${L-14} L97,${L} L${52-w},${L}Z M103,${L-14} L${148+w-.3},${L-14} L${148+w},${L} L103,${L}Z" fill="${shade(c,lum(c)>180?-14:16)}" ${ST}/>`;
+  return wrap(f.shorts?`<g transform="translate(0,44)">${s}</g>`:s);
+}
+function shoe(it){
+  const f=it.f,c=it.col,sole=f.sole||"#1a1a1b",ds=det(c),dk=lum(c)<70;let g="";
+  const K=f.k,H=K==="chelsea",lo=K==="loafer";
+  const up=H?"M34,176 L34,70 Q36,62 46,62 L84,62 Q90,64 90,72 L92,126 Q128,134 158,146 Q182,156 185,170 L185,176Z"
+    :lo?"M24,176 C24,160 30,150 44,148 L92,150 Q136,148 164,160 Q184,168 185,176Z"
+    :K==="suede"?"M24,176 C21,144 30,116 48,112 L64,116 Q76,126 88,120 L130,132 Q164,140 179,156 Q188,166 186,176Z"
+    :K==="slim"?"M20,176 C18,160 24,148 40,146 L58,148 Q70,154 82,150 L140,154 Q172,158 184,168 L186,176Z"
+    :"M24,176 C22,150 30,128 46,124 L62,126 Q74,134 86,128 L132,140 Q162,148 178,160 Q186,168 185,176Z";
+  const sh=K==="suede"?20:H?14:K==="slim"?8:11;
+  g+=`<path d="${up}" fill="none" stroke="${dk?"rgba(255,255,255,.4)":"rgba(0,0,0,.25)"}" stroke-width="2.6"/>`;
+  g+=`<path d="${up}" fill="${c}" ${ST}/>`;
+  if(H){
+    g+=`<path d="M58,66 L80,66 L78,134 Q68,141 60,134Z" fill="${shade(c,-14)}" stroke="${ds}" stroke-width="1"/>`;
+    let r="";for(let x=61;x<79;x+=3.5) r+=`M${x},68 L${x},132 `;g+=`<path d="${r}" stroke="${ds}" stroke-width=".8" opacity=".7"/>`;
+    g+=`<path d="M36,70 Q28,54 40,50 L46,62" fill="none" stroke="${ds}" stroke-width="2.6"/>`;
+    g+=`<path d="M92,130 Q128,138 156,150" fill="none" stroke="${ds}" stroke-width="1" stroke-dasharray="3 2"/>`;
+  }else if(lo){
+    g+=`<path d="M98,151 Q134,148 160,161 Q128,170 100,166Z" fill="${shade(c,-12)}" stroke="${ds}" stroke-width="1.1"/>`;
+    g+=`<path d="M108,158 L146,160" stroke="${ds}" stroke-width="3.2" stroke-linecap="round"/>`;
+    g+=`<path d="M30,152 Q60,144 98,151" fill="none" stroke="${shade(c,-30)}" stroke-width="3"/>`;
+  }else{
+    if(K==="suede"){
+      g+=`<path d="M24,176 C21,146 28,122 44,116 L56,118 Q58,150 60,176Z" fill="${shade(c,dk?16:-10)}" stroke="${ds}" stroke-width="1"/>`;
+      g+=`<path d="M134,134 Q166,142 180,158 L186,176 L150,176 Q148,154 128,144Z" fill="${shade(c,dk?16:-10)}" stroke="${ds}" stroke-width="1"/>`;
+      g+=`<path d="M30,120 Q44,108 62,118 L64,126 Q46,120 32,128Z" fill="${shade(c,dk?-16:-70)}"/>`;
+    }else if(K==="slim"){
+      g+=`<path d="M24,150 Q40,142 58,150 L60,156 Q42,150 26,158Z" fill="${shade(c,dk?-16:-70)}"/>`;
+    }else{
+      g+=`<path d="M30,132 Q44,120 62,128 L64,136 Q46,131 30,140Z" fill="${shade(c,dk?-16:-70)}"/>`;
+    }
+    if(f.band&&K==="suede") g+=`<path d="M70,174 L98,124 L116,129 L90,174Z" fill="${f.band}" stroke="rgba(0,0,0,.2)" stroke-width=".8"/><path d="M26,150 L44,150 L44,168 L26,168Z" fill="${f.band}" opacity=".9"/>`;
+    if(f.band&&K==="slim") g+=`<path d="M40,166 Q96,168 150,156" fill="none" stroke="${f.band}" stroke-width="5" stroke-linecap="round"/>`;
+    if(K==="leather"){
+      g+=`<path d="M30,164 Q100,156 182,168" fill="none" stroke="${ds}" stroke-width="1.1" stroke-dasharray="3 2"/>`;
+      g+=`<path d="M128,140 Q140,154 148,172" fill="none" stroke="${ds}" stroke-width="1.1" stroke-dasharray="3 2"/>`;
+      g+=`<rect x="40" y="146" width="14" height="7" rx="1" fill="#80848a"/>`;
+    }
+    if(K==="minimal") g+=`<path d="M28,168 L184,168" stroke="${shade(c,-18)}" stroke-width="1.2"/><path d="M136,142 Q150,156 150,170" fill="none" stroke="${shade(c,-18)}" stroke-width="1.2"/>`;
+    const lc=f.lace||shade(c,dk?48:-48);
+    const [lx,ly,ld]=K==="suede"?[88,122,2.6]:K==="slim"?[82,150,1.2]:[90,131,2.6];
+    for(let i=0;i<(K==="slim"?6:5);i++){const x=lx+i*9,y=ly+i*ld;g+=`<path d="M${x},${y} L${x+7},${y+3.4}" stroke="${lc}" stroke-width="2.6" stroke-linecap="round"/>`;}
+  }
+  g+=`<path d="M20,176 L188,176 Q192,${176+sh/2} 186,${176+sh} L28,${176+sh} Q18,${174+sh} 20,176Z" fill="${sole}" ${ST}/>`;
+  if(K==="suede") g+=`<path d="M22,${176+sh-5} L188,${176+sh-5}" stroke="${shade(sole,lum(sole)>180?-40:30)}" stroke-width="1.4"/><path d="M60,180 Q100,186 150,180" fill="none" stroke="${shade(sole,lum(sole)>180?-30:24)}" stroke-width="1.2"/>`;
+  if(H) g+=`<path d="M30,${176+sh} L30,${176+sh+8} L62,${176+sh+8} L62,${176+sh}Z" fill="${sole}" ${ST}/><path d="M24,${176+sh-3} L186,${176+sh-3}" stroke="${shade(sole,40)}" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+  if(K==="slim"){let r="";for(let x=30;x<184;x+=9) r+=`M${x},177 Q${x+3},${176+sh/2} ${x},${176+sh} `;g+=`<path d="${r}" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1"/>`;}
+  return wrap(`<g transform="translate(0,${H?-6:-30})">${g}</g>`);
+}
+function acc(it){
+  const c=it.col,ds=det(c);let s="";
+  if(it.f.k==="belt"){
+    s+=`<path d="M30,96 Q100,70 170,96 L170,122 Q100,96 30,122Z" fill="${c}" ${ST}/>`;
+    s+=`<path d="M36,104 Q100,82 164,104" fill="none" stroke="${ds}" stroke-width="1" stroke-dasharray="3 2"/>`;
+    s+=`<rect x="80" y="70" width="40" height="44" rx="6" fill="none" stroke="#a88f5c" stroke-width="6"/>`;
+    s+=`<path d="M100,76 L100,108" stroke="#a88f5c" stroke-width="3"/>`;
+  }else if(it.f.k==="gloves"){
+    s+=two("M40,80 Q38,60 52,58 L60,58 L62,40 Q66,34 70,40 L70,58 L76,44 Q80,38 84,44 L82,62 Q88,70 86,96 L84,150 L46,150Z",`fill="${c}" ${ST}`);
+    s+=two("M46,138 L84,138",`stroke="${ds}" stroke-width="1.2"`);
+  }else if(it.f.k==="beanie"){
+    s+=`<path d="M40,150 Q40,60 100,58 Q160,60 160,150Z" fill="${c}" ${ST}/><rect x="36" y="140" width="128" height="36" rx="8" fill="${shade(c,-10)}" ${ST}/>`;
+    let r="";for(let x=44;x<160;x+=6) r+=`M${x},144 L${x},172 `;s+=`<path d="${r}" stroke="${ds}" stroke-width="1" opacity=".6"/>`;
+  }else{
+    s+=`<path d="M70,20 Q100,40 130,20 L136,170 L112,174 L110,70 Q100,76 90,70 L88,220 L64,216Z" fill="${c}" ${ST}/>`;
+    let r="";for(let y=180;y<216;y+=6) r+=`M66,${y} L88,${y+2} `;
+    s+=`<path d="${r}" stroke="${ds}" stroke-width="1.2"/>`;
+    s+=`<path d="M64,216 L64,226 M70,217 L70,228 M76,218 L76,229 M82,219 L82,229 M88,220 L88,229" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`;
+  }
+  return wrap(s);
+}
+const art=k=>{const it=I[k];if(it.c==="acc")return acc(it);if(it.c==="schuhe")return shoe(it);return it.c==="jacken"?jacket(it):(it.c==="hosen"||it.c==="jeans"||it.c==="shorts")?pants(it):top(it)};
+const NEW={
+ n1:{n:"Wollmantel braun, lang",c:"jacken",col:"#7a5a40",f:{k:"coat",L:236},q:"wollmantel herren braun lang",why:"Ersetzt Daune im Alltag"},
+ n35:{n:"Wollmantel schwarz, oversized",c:"jacken",col:"#1c1c1e",f:{k:"coat",L:240},q:"wollmantel herren schwarz oversized",why:"Der Skandi-Klassiker",st:1},
+ n9:{n:"Wildleder-Chelsea braun",c:"schuhe",col:"#6e4c33",f:{k:"chelsea",sole:"#2c2119"},q:"chelsea boots wildleder herren braun",why:"Edler als Sneaker, warm"},
+ n21:{n:"Leder-Loafers schwarz",c:"schuhe",col:"#18181a",f:{k:"loafer",sole:"#111"},q:"leder loafer herren schwarz",why:"Zu Wollhose und Rollkragen"},
+ n2:{n:"Wildleder-Loafers braun",c:"schuhe",col:"#5a3e2b",f:{k:"loafer",sole:"#3a2a20"},q:"wildleder loafer herren braun",why:"Zu Chino und Leinen"},
+ n3:{n:"Weisse Ledersneaker",c:"schuhe",col:"#f7f6f2",f:{k:"minimal",sole:"#f2f1ec",lace:"#e9e8e3"},q:"weisse leder sneaker herren minimalistisch",why:"Clean statt sportlich"},
+ n4:{n:"Daunenweste navy, dünn",c:"jacken",col:"#1f2640",f:{k:"puffer",vest:1,L:190},q:"daunenweste herren navy leicht",why:"Schicht für kalte Tage"},
+ n10:{n:"Kaschmirschal camel",c:"acc",col:"#b28b63",f:{k:"scarf"},q:"kaschmir schal herren camel",why:"Wärme ohne dicke Jacke"},
+ n19:{n:"Lederhandschuhe schwarz",c:"acc",col:"#1c1c1e",f:{k:"gloves"},q:"lederhandschuhe herren schwarz",why:"Das Detail im Winter"},
+ n20:{n:"Kaschmir-Beanie grau",c:"acc",col:"#8b8c8e",f:{k:"beanie"},q:"kaschmir beanie herren grau",why:"Lässig zum Mantel"},
+ n5:{n:"Oxfordhemd hellblau",c:"hemden",col:"#b7cbe6",f:{k:"shirt",bd:1},q:"oxford hemd herren hellblau button down",why:"Kragen unter Pullis"},
+ n16:{n:"Merino-Rollkragen navy",c:"strick",col:"#1f2640",f:{k:"turtle"},q:"merino rollkragenpullover herren navy",why:"Fein unter Mantel"},
+ n23:{n:"Strickpullover creme",c:"strick",col:"#ebe4d4",f:{k:"crew",p:{t:"rib"}},q:"strickpullover herren creme",why:"Hell, weich, zeitlos"},
+ n18:{n:"Weite Wollhose grau",c:"hosen",col:"#76777a",f:{k:"trouser",wide:1,pleat:1,crease:1},q:"wollhose herren grau weit bundfalte",why:"Die Skandi-Silhouette"},
+ n11:{n:"Trenchcoat beige",c:"jacken",col:"#c9b99a",f:{k:"coat",L:236,db:1},q:"trenchcoat herren beige",why:"Frühling und Herbst"},
+ n12:{n:"Wildlederjacke braun",c:"jacken",col:"#8a6446",f:{k:"zip",L:196},q:"wildlederjacke herren braun",why:"Lässig, aber gehoben"},
+ n22:{n:"Heavyweight T-Shirt weiss",c:"tshirts",col:"#f6f5f1",f:{k:"tee"},q:"heavyweight t-shirt herren weiss boxy",why:"Schwer, boxy, edel"},
+ n24:{n:"Weite Chino ecru",c:"hosen",col:"#e7dfcc",f:{k:"trouser",wide:1,pleat:1},q:"chino herren ecru weit",why:"Hell für Frühling"},
+ n6:{n:"Ledergürtel braun",c:"acc",col:"#6b4630",f:{k:"belt"},q:"ledergürtel herren braun",why:"Zu den Loafers"},
+ n13:{n:"Strickpolo creme",c:"strick",col:"#ece4d2",f:{k:"polo",short:1},q:"strickpolo herren creme kurzarm",why:"Gehobener als T-Shirt"},
+ n26:{n:"Kurzarmhemd schwarz",c:"hemden",col:"#1d1d1f",f:{k:"shirt",short:1},q:"kurzarmhemd herren schwarz boxy",why:"Offen über T-Shirt"},
+ n14:{n:"Leinen-Shorts navy",c:"shorts",col:"#26304a",f:{k:"draw",shorts:1},q:"leinen shorts herren navy",why:"Zu allem Hellen"},
+ n15:{n:"Leinenhemd weiss",c:"hemden",col:"#f8f7f3",f:{k:"shirt"},q:"leinenhemd herren weiss",why:"Das Sommer-Basic"},
+ n31:{n:"Shearling-Jacke ecru",c:"jacken",col:"#e6ddc9",f:{k:"zip",L:200,p:{t:"mar",c:"#d4c8ae"}},q:"shearling jacke herren ecru",why:"Weich und auffällig",st:1},
+ n32:{n:"Lederjacke schwarz",c:"jacken",col:"#1b1b1d",f:{k:"os",pk:"chest"},q:"lederjacke herren schwarz minimal",why:"Kante im ruhigen Look",st:1},
+ n33:{n:"Zweireiher taupe",c:"jacken",col:"#9c8b74",f:{k:"coat",L:222,db:1},q:"zweireiher sakko herren taupe",why:"Anzugjacke, locker getragen",st:1}
+};
+Object.keys(NEW).forEach(k=>NEW[k].neu=1);
+Object.assign(I,NEW);
+const ART={};Object.keys(I).forEach(k=>ART[k]=art(k));
+
+/* Temperatur: 1 unter 0, 2 0-10, 3 10-18, 4 über 18 */
+const TEMP=[["1","< 0°"],["2","0–10°"],["3","10–18°"],["4","> 18°"]];
+const TM={"Camel und Schwarz":2,"Grau in Grau":2,"Troyer und Schwarz":2,"Navy klassisch":2,"Wochenende Grobstrick":2,"Anthrazit entspannt":2,"Kalter Tag":1,"Navy und Beige":3,"Grau und Schwarz":3,"Camel und Denim":3,"Strickpolo":3,"Zopfstrick":3,"Cognac Akzent":3,"Khaki und Denim":3,"Riviera":4,"Navy Leinen":4,"Sand und Shorts":4,"Button-down":4,"Kontrast":3};
+O.forEach(o=>o.t=TM[o.n]||3);
+
+const INS=[
+ ["winter","Winter","Dez bis Feb",[
+  {n:"All Black",s:{o:"n35",t:"k9",b:"n18",f:"n21",a:"n19"},t:2,why:"Schwarzer Mantel, Rollkragen, weite Wollhose."},
+  {n:"Braun und Grau",s:{o:"n1",t:"k10",b:"n18",f:"n9",a:"n10"},t:2,why:"Warme Töne über Grau, Schal dazu."},
+  {n:"Mantel und Jogger",s:{o:"n35",t:"n23",b:"p1",f:"n3"},t:2,why:"Eleganter Mantel über bequemer Basis."},
+  {n:"Büro im Winter",s:{o:"n1",t:"k12",u:"n5",b:"p8",f:"n9"},t:2,why:"Oxford-Kragen unter Navy, Grau, braune Boots."},
+  {n:"Minusgrade",s:{o:"o6",t:"k8",b:"p1",f:"n3",a:"n20"},t:1,why:"Daune nur bei Kälte, Beanie dazu."},
+  {n:"Weste und Rollkragen",s:{o:"n4",t:"n16",b:"j3",f:"n9"},t:2,why:"Dünne Weste über feinem Rollkragen."}]],
+ ["fruehling","Frühling","Mär bis Mai",[
+  {n:"Trench und Navy",s:{o:"n11",t:"k12",b:"p8",f:"n21"},t:3,why:"Beige, Navy, Grau."},
+  {n:"Navy und Ecru",s:{o:"o7",t:"n22",b:"n24",f:"n2"},t:3,why:"Leichtes Overshirt, helle weite Hose."},
+  {n:"Wildleder und Denim",s:{o:"n12",t:"t3",b:"j1",f:"n3"},t:3,why:"Braunes Wildleder über Weiss."},
+  {n:"Grau leicht",s:{o:"o2",t:"t4",b:"p8",f:"n3"},t:3,why:"Grau über Schwarz, weisse Sneaker."},
+  {n:"Oxford und Ecru",s:{t:"n5",b:"n24",f:"n2",a:"n6"},t:3,tuck:1,why:"Eingesteckt, brauner Gürtel."}]],
+ ["sommer","Sommer","Jun bis Aug",[
+  {n:"Schwarz und Taupe",s:{t:"n26",u:"t1",b:"p7",f:"n2"},t:4,why:"Schwarzes Hemd offen über Weiss."},
+  {n:"Creme und Taupe",s:{t:"n13",b:"p7",f:"n2"},t:4,tuck:1,why:"Strickpolo eingesteckt, weite Hose."},
+  {n:"Leinen Ton in Ton",s:{t:"h1",b:"s1",f:"n2"},t:4,why:"Alles Sand, Loafers ohne Socken."},
+  {n:"Weisses Leinen",s:{t:"n15",b:"p5",f:"n2",a:"n6"},t:4,tuck:1,why:"Weiss auf Weiss, brauner Gürtel."},
+  {n:"Creme und Navy",s:{t:"n13",b:"n14",f:"n3"},t:4,why:"Polo zu Shorts, weisse Ledersneaker."}]],
+ ["herbst","Herbst","Sep bis Nov",[
+  {n:"Wildleder und Grau",s:{o:"n12",t:"k8",b:"j3",f:"n9"},t:3,why:"Rollkragen unter Wildleder."},
+  {n:"Camel und Navy",s:{o:"o4",t:"n16",b:"n18",f:"n9"},t:2,why:"Camel über Navy, weite Wollhose."},
+  {n:"Grau geschichtet",s:{o:"o3",t:"n22",b:"p1",f:"n3"},t:3,why:"Grau in Grau, entspannt."},
+  {n:"Trench und Schwarz",s:{o:"n11",t:"k9",b:"p2",f:"z1"},t:3,why:"Beige über ganz Schwarz."},
+  {n:"Camel und Cognac",s:{o:"o4",t:"k4",b:"j3",f:"n9"},t:3,why:"Warme Töne, Jeans dazu."}]],
+ ["statement","Statement","Ganzjährig",[
+  {n:"Shearling",s:{o:"n31",t:"k9",b:"p2",f:"z1"},t:2,why:"Helles Shearling über Schwarz."},
+  {n:"Leder und Grau",s:{o:"n32",t:"n22",b:"p1",f:"n3"},t:3,why:"Lederjacke über Weiss und Grau."},
+  {n:"Zweireiher",s:{o:"n33",t:"k9",b:"p7",f:"n21"},t:3,why:"Taupe mit schwarzem Rollkragen."},
+  {n:"Schwarz und Schal",s:{o:"n35",t:"n23",b:"p2",f:"n21",a:"n10"},t:2,why:"Creme und Camel auf Schwarz."}]]
+];
+const IL=[];INS.forEach(([key,,,L])=>L.forEach(o=>{o.sea=key;IL.push(o)}));
+
+/* ---------- Status & eigene Outfits ---------- */
+const DB={status:{},saved:[]};
+try{Object.assign(DB,JSON.parse(localStorage.getItem("gw3")||"{}"))}catch(e){}
+let CDB=null,docRef=null,ready=false;
+const dbSave=()=>{try{localStorage.setItem("gw3",JSON.stringify(DB))}catch(e){}
+  if(docRef&&ready) docRef.set({status:DB.status,saved:DB.saved,cnt:DB.cnt||0}).catch(()=>{});};
+(async()=>{try{
+  const w=window.claude;if(!w||!w.use)return;
+  CDB=await w.use("db");if(!CDB)return;
+  docRef=CDB.doc("app/state");
+  docRef.onSnapshot(snap=>{
+    if(snap.exists){const d=snap.data();DB.status={...(d.status||{})};DB.saved=[...(d.saved||[])];DB.cnt=d.cnt||0;try{localStorage.setItem("gw3",JSON.stringify(DB))}catch(e){}
+      if(!(dlg&&dlg.open))render();ready=true;}
+    else if(!snap.metadata||!snap.metadata.fromCache){ready=true;if(Object.keys(DB.status).length||DB.saved.length)dbSave();}
+  },()=>{});
+}catch(e){}})();
+const status=k=>DB.status[k]||(I[k].neu?"wish":"keep");
+const owned=k=>["keep","bought"].includes(status(k));
+const OWN=()=>Object.keys(I).filter(k=>!I[k].neu||status(k)!=="wish");
+const isNew=k=>!owned(k);
+
+[O,IL].forEach(L=>L.forEach(o=>o.ids=[o.s.o,o.s.t,o.s.u,o.s.b,o.s.f,o.s.a].filter(Boolean)));
+const savedList=()=>DB.saved.map((x,i)=>{const o={n:x.n,s:x.s,t:x.t||3,why:"",own:1,idx:i};o.ids=[o.s.o,o.s.t,o.s.u,o.s.b,o.s.f].filter(Boolean);return o});
+
+/* ---------- Figur ---------- */
+const SKIN="#e2c3a5",HAIR="#2b2420";
+function figure(o){
+  const S=o.s,id="f"+(uid++);let d="",s="";
+  const T=I[S.t],P=I[S.b],F=I[S.f],U=S.u?I[S.u]:null,Ou=S.o?I[S.o]:null,A=S.a?I[S.a]:null;
+  const tf=T.f,tc=T.col,ttype=tf.k;
+  const fl=(it,key)=>{const f=it.f;if(!f.p)return it.col;d+=pat(id+key,f.p,it.col);return `url(#${id+key})`};
+  const tFill=fl(T,"t"),pFill=fl(P,"p");
+  const sh=P.f.shorts,w=P.f.wide?6:2,hem=F.f.k==="loafer"?352:358,pc=P.col,dp=det(pc);
+  s+=`<rect x="92" y="44" width="16" height="32" rx="6" fill="${shade(SKIN,-10)}"/>`;
+  s+=`<ellipse cx="100" cy="30" rx="14" ry="17" fill="${SKIN}"/>`;
+  if(A&&A.f.k==="beanie") s+=`<path d="M85,28 Q85,8 100,8 Q115,8 115,28Z" fill="${A.col}"/><rect x="84" y="22" width="32" height="9" rx="3" fill="${shade(A.col,-12)}"/>`;
+  else s+=`<path d="M86,26 Q86,11 100,11 Q114,11 114,26 Q110,19 100,19 Q90,19 86,26Z" fill="${HAIR}"/>`;
+  const lb=sh?262:hem;
+  s+=`<path d="M61,200 L100,200 L99,232 L${sh?96:97+w},${lb} L${sh?63:69-w},${lb} L62,232Z" fill="${pFill}" ${ST}/><path d="M100,200 L139,200 L138,232 L${sh?137:131+w},${lb} L${sh?104:103-w},${lb} L101,232Z" fill="${pFill}" ${ST}/>`;
+  if(sh) s+=`<path d="M70,262 L72,${hem} L92,${hem} L94,262Z" fill="${SKIN}"/><path d="M106,262 L108,${hem} L128,${hem} L130,262Z" fill="${SKIN}"/>`;
+  else{
+    const cr=P.f.crease?shade(pc,70):dp;
+    s+=`<path d="M81,214 L${83-w/2},${hem-4}" stroke="${cr}" stroke-width="${P.f.crease?1.5:1}" opacity=".8"/><path d="M119,214 L${117+w/2},${hem-4}" stroke="${cr}" stroke-width="${P.f.crease?1.5:1}" opacity=".8"/>`;
+    if(P.c==="jeans") s+=`<ellipse cx="82" cy="280" rx="9" ry="34" fill="#fff" opacity=".1"/><ellipse cx="118" cy="280" rx="9" ry="34" fill="#fff" opacity=".1"/>`;
+    if(P.f.cuff) s+=`<path d="M${69-w},${hem-10} L${97+w},${hem-10} L${97+w},${hem} L${69-w},${hem}Z M${103-w},${hem-10} L${131+w},${hem-10} L${131+w},${hem} L${103-w},${hem}Z" fill="${shade(pc,lum(pc)>180?-12:14)}"/>`;
+  }
+  s+=feet(F,hem);
+  const tuck=o.tuck;
+  const L=tuck?204:(ttype==="shirt"?222:214);
+  const shortSl=(ttype==="tee"&&!tf.ls)||tf.short;
+  let hands=[[34,207],[166,207]];
+  if(shortSl) s+=two("M55,76 L36,86 L31,124 L50,127 L58,106Z",`fill="${tFill}" ${ST}`)+two("M31,124 L28,198 L42,200 L50,127Z",`fill="${SKIN}"`);
+  else s+=two("M55,76 L36,86 L26,198 L43,200 L58,112Z",`fill="${tFill}" ${ST}`);
+  s+=`<path d="M55,74 L145,74 L142,${L} L58,${L}Z" fill="${tFill}" ${ST}/>`;
+  const knit=["crew","turtle","half","zipc","polo","card","kcard"].includes(ttype);
+  const tdt=shade(tc,lum(tc)<70?40:-30);
+  if(knit&&!tuck) s+=`<rect x="58.5" y="${L-8}" width="83" height="8" fill="${shade(tc,lum(tc)<70?14:-14)}"/>`;
+  if(knit&&!shortSl) s+=two("M26,192 L43,194 L43,200 L26,198Z",`fill="${shade(tc,lum(tc)<70?14:-14)}"`);
+  if(tuck) s+=`<rect x="58" y="198" width="84" height="7" fill="${A&&A.f.k==="belt"?A.col:"#2a2a2a"}"/><rect x="95" y="197" width="10" height="9" rx="1.5" fill="none" stroke="#b39a62" stroke-width="1.8"/>`;
+  if(U&&!(ttype==="shirt"&&tf.short)){ if(U.f.k==="shirt") s+=two("M86,70 L100,90 L93,97 L81,78Z",`fill="${U.col}" ${ST}`); else s+=`<path d="M84,72 Q100,90 116,72" fill="none" stroke="${U.col}" stroke-width="5"/>`; }
+  if(ttype==="crew") s+=`<path d="M84,72 Q100,92 116,72" fill="none" stroke="${tdt}" stroke-width="5"/>`;
+  if(ttype==="tee") s+=`<path d="M85,72 Q100,88 115,72" fill="none" stroke="${tdt}" stroke-width="3"/>`;
+  if(ttype==="turtle") s+=`<rect x="84" y="46" width="32" height="30" rx="7" fill="${shade(tc,lum(tc)<70?14:-8)}" ${ST}/>`;
+  if(ttype==="half") s+=`<path d="M83,50 L117,50 L119,76 L81,76Z" fill="${shade(tc,-6)}" ${ST}/><path d="M100,52 L100,120" stroke="#9a9a98" stroke-width="2"/>`;
+  if(ttype==="zipc") s+=`<path d="M100,76 L100,${L}" stroke="#c4c4c2" stroke-width="2.2"/>`+two("M84,70 Q98,80 99,84 L91,98 Q78,90 72,80Z",`fill="${tc}" stroke="${tdt}" stroke-width="1"`);
+  if(ttype==="polo") s+=two("M84,70 L100,86 L95,95 L79,79Z",`fill="${shade(tc,-6)}" ${ST}`)+`<circle cx="100" cy="98" r="1.8" fill="#555"/><circle cx="100" cy="110" r="1.8" fill="#555"/>`;
+  if(ttype==="card"||ttype==="kcard"){s+=`<path d="M86,74 L100,${ttype==="card"?130:96} L114,74" fill="${U?U.col:"#eee"}" stroke="${tdt}" stroke-width="5" stroke-linejoin="round"/><path d="M100,${ttype==="card"?130:96} L100,${L}" stroke="${tdt}" stroke-width="1.6"/>`;for(let y=144;y<L-6;y+=20)s+=`<circle cx="104" cy="${y}" r="2.4" fill="#1d1d1e"/>`;
+    if(T.f.cable){let g="";[72,84,116,128].forEach(x=>{for(let y=90;y<L-14;y+=12)g+=`M${x-4},${y} C${x+4},${y+3} ${x+4},${y+9} ${x-4},${y+12} `});s+=`<path d="${g}" fill="none" stroke="${tdt}" stroke-width="1.4" opacity=".7"/>`;}}
+  if(ttype==="shirt"){
+    if(tf.short&&U){s+=`<path d="M88,74 L112,74 L112,${L} L88,${L}Z" fill="${U.col}"/><path d="M85,72 Q100,86 115,72" fill="none" stroke="${shade(U.col,-20)}" stroke-width="2.4"/>`;}
+    s+=two("M84,68 L100,88 L93,97 L79,77Z",`fill="${tFill}" stroke="${tdt}" stroke-width="1"`);
+    if(!(tf.short&&U)){s+=`<path d="M100,88 L100,${L}" stroke="${tdt}" stroke-width="1"/>`;for(let y=104;y<L;y+=22)s+=`<circle cx="103" cy="${y}" r="1.6" fill="#fff" stroke="${tdt}" stroke-width=".5"/>`;}
+    else s+=two(`M88,76 L88,${L}`,`stroke="${tdt}" stroke-width="1.2"`);
+  }
+  if(Ou){
+    const of=Ou.f,oc=Ou.col,ok=of.k,oFill=fl(Ou,"o"),odt=det(oc);
+    const end=ok==="coat"?(of.L>230?304:236):ok==="puffer"&&!of.vest?262:ok==="puffer"?226:ok==="zip"?210:ok==="stand"?226:ok==="kcard"?220:222;
+    if(!of.vest){s+=two("M53,70 L33,82 L21,206 L44,208 L58,112Z",`fill="${oFill}" ${ST}`)+two("M22,194 L44,197 L44,208 L21,206Z",`fill="${shade(oc,lum(oc)<70?12:-12)}"`);hands=[[32,214],[168,214]];}
+    s+=two(`M51,68 L86,68 L90,${ok==="coat"?140:120} L88,${end} L46,${end} L49,150Z`,`fill="${oFill}" ${ST}`);
+    if(ok==="coat"){s+=two("M86,68 L95,68 L89,140 L75,98Z",`fill="${shade(oc,lum(oc)<70?12:-14)}" stroke="${odt}" stroke-width="1"`)+two(`M57,${end-86} L76,${end-86}`,`stroke="${odt}" stroke-width="2"`);if(of.db)[118,146].forEach(y=>s+=two(`M80,${y} L80.1,${y}`,`stroke="${shade(oc,-40)}" stroke-width="5" stroke-linecap="round"`));}
+    else if(ok==="puffer"){let g="";for(let y=96;y<end;y+=22)g+=`M49,${y} L89,${y} M111,${y} L151,${y} `;s+=`<path d="${g}" stroke="${shade(oc,30)}" stroke-width="1.2"/>`+`<path d="M80,56 L120,56 L118,74 L82,74Z" fill="${shade(oc,8)}" ${ST}/>`;}
+    else if(ok==="stand") s+=`<path d="M80,50 L120,50 L118,72 L82,72Z" fill="${shade(oc,10)}" ${ST}/>`;
+    else{s+=two("M80,62 L92,62 L90,100 L74,82Z",`fill="${shade(oc,lum(oc)<70?14:-10)}" stroke="${odt}" stroke-width="1"`);
+      if(of.pk==="chest") s+=two("M59,108 L79,108 L79,126 L59,126Z",`fill="none" stroke="${odt}" stroke-width="1.1"`);
+      if(of.pk==="low") s+=two(`M57,${end-48} L81,${end-48} L81,${end-16} L57,${end-16}Z`,`fill="none" stroke="${odt}" stroke-width="1.1"`);
+      if(ok==="kcard") for(let y=110;y<end-6;y+=24) s+=`<circle cx="86" cy="${y}" r="2.4" fill="#1d1d1e"/>`;}
+  }
+  const gl=A&&A.f.k==="gloves"?A.col:SKIN;
+  hands.forEach(([x,y])=>s+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="9" fill="${gl}"/>`);
+  if(A&&A.f.k==="scarf") s+=`<path d="M83,60 Q100,78 117,60 L119,74 Q100,92 81,74Z" fill="${A.col}" ${ST}/><path d="M86,74 L82,170 L98,172 L100,80Z" fill="${A.col}" ${ST}/><path d="M82,162 L98,164" stroke="${det(A.col)}" stroke-width="1"/>`;
+  return `<svg viewBox="0 0 200 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${d}</defs>${s}</svg>`;
+}
+function feet(F,hem){
+  const f=F.f,c=F.col,so=f.sole||"#1a1a1b";let s="";
+  [66,102].forEach(x=>{
+    if(f.k==="chelsea") s+=`<path d="M${x+3},${hem-12} L${x+27},${hem-12} L${x+29},${hem+6} Q${x+33},${hem+15} ${x+16},${hem+16} L${x},${hem+16} Q${x-2},${hem+8} ${x+2},${hem+2}Z" fill="${c}" ${ST}/><path d="M${x+7},${hem-12} L${x+9},${hem+3} L${x+4},${hem+3}Z" fill="${shade(c,lum(c)<70?24:-18)}"/><rect x="${x-1}" y="${hem+13}" width="32" height="5" rx="2" fill="${so}"/>`;
+    else if(f.k==="loafer") s+=`<rect x="${x+6}" y="${hem}" width="18" height="5" fill="${SKIN}"/><path d="M${x},${hem+4} L${x+28},${hem+4} Q${x+34},${hem+11} ${x+28},${hem+16} L${x},${hem+16} Q${x-3},${hem+10} ${x},${hem+4}Z" fill="${c}" ${ST}/><path d="M${x+6},${hem+8} L${x+22},${hem+8}" stroke="${shade(c,lum(c)<40?60:-28)}" stroke-width="2.4"/><path d="M${x+2},${hem+6} Q${x+14},${hem+3} ${x+28},${hem+6}" fill="none" stroke="${shade(c,lum(c)<40?45:-20)}" stroke-width="1"/><rect x="${x-1}" y="${hem+15}" width="31" height="3" rx="1.5" fill="${so}"/>`;
+    else{s+=`<path d="M${x},${hem-2} L${x+28},${hem-2} Q${x+34},${hem+8} ${x+28},${hem+12} L${x},${hem+12} Q${x-3},${hem+5} ${x},${hem-2}Z" fill="${c}" ${ST}/><rect x="${x-2}" y="${hem+10}" width="34" height="${f.k==="suede"?7:5}" rx="2.5" fill="${so}" ${ST}/>`;if(f.band)s+=`<path d="M${x+4},${hem+6} L${x+22},${hem+2}" stroke="${f.band}" stroke-width="2.4"/>`;}
+  });return s;
+}
+const FIG=new Map();const figOf=o=>{const key=JSON.stringify(o.s)+(o.tuck?1:0);if(!FIG.has(key))FIG.set(key,figure(o));return FIG.get(key)};
+
+/* ---------- App ---------- */
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const catName=c=>c==="acc"?"Accessoires":(CATS.find(x=>x[0]===c)||[0,c])[1];
+const usedIn=k=>O.concat(savedList()).filter(o=>o.ids.includes(k));
+const st={v:"w",cat:"alle",temp:"alle",sea:"winter"};
+try{Object.assign(st,JSON.parse(localStorage.getItem("gw2")||"{}"))}catch(e){}
+if(!["w","o","b","i","s"].includes(st.v))st.v="w";
+if(st.cat!=="alle"&&!CATS.some(c=>c[0]===st.cat)&&st.cat!=="acc")st.cat="alle";
+if(!["alle","eigene","1","2","3","4"].includes(st.temp))st.temp="alle";
+if(!["wunsch",...INS.map(x=>x[0])].includes(st.sea))st.sea="winter";
+const save=()=>{try{localStorage.setItem("gw2",JSON.stringify({v:st.v,cat:st.cat,temp:st.temp,sea:st.sea}))}catch(e){}};
+const view=document.getElementById("view"),chips=document.getElementById("chips");
+const Z=q=>"https://www.zalando.ch/katalog/?q="+encodeURIComponent(q);
+const ph=(k,cls="")=>`<div class="ph ${cls}">${ART[k]}</div>`;
+const ROLE=(o,k)=>k===o.s.o?"Jacke":k===o.s.t?"Oberteil":k===o.s.u?"Darunter":k===o.s.b?"Hose":k===o.s.f?"Schuhe":"Accessoire";
+const badge=k=>isNew(k)?`<span class="bd bn">Neu</span>`:"";
+const tempL=t=>TEMP.find(x=>x[0]==String(t))[1];
+const ownCount=o=>o.ids.filter(owned).length;
+const card=(o,ref)=>`<button class="ocard" data-out="${ref}"><div class="fg">${figOf(o)}</div><div class="oi"><p class="n">${esc(o.n)}</p><div class="tags"><span class="tag">${tempL(o.t)}</span>${o.sea?`<span class="tag">Hast du ${ownCount(o)}/${o.ids.length}</span>`:""}</div><ul class="stk">${o.ids.map(k=>`<li${status(k)==="out"?' class="dim"':""}>${ph(k)}<div class="nm">${esc(I[k].n)}${badge(k)}</div></li>`).join("")}</ul></div></button>`;
+const chipRow=(key,opts)=>opts.map(([v,l,n])=>`<button class="chip" data-${key}="${v}" aria-pressed="${st[key==="tp"?"temp":key==="se"?"sea":"cat"]===v}">${l}${n!==undefined?`<span>${n}</span>`:""}</button>`).join("");
+const plusN=k=>IL.filter(o=>o.ids.includes(k)).length;
+
+const STIL=()=>{const outs=Object.keys(I).filter(k=>status(k)==="out");const sug=["z4","z5","h4","p4"].filter(k=>status(k)!=="out");return `
+<div class="stl"><div class="k">Dein Stil</div><div class="v">Skandi Smart Casual</div><div class="sw">${["#1f1f20","#4a4b4c","#8b8c8e","#ebe4d4","#b28b63","#1f2640"].map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="k" style="margin-top:8px">Ruhige Töne, weite Silhouette, gute Materialien</div></div>
+<div class="sec">Check</div>
+<div class="chk">${[["ok","Strick","Stark"],["ok","Stoffhosen","Gut"],["ok","Overshirts","Gut"],["mid","Silhouette","Zu wenig weit"],["mid","Winterjacke","Zu warm"],["bad","Schuhe","Zu sportlich"]].map(([c,a,b])=>`<div class="ck"><span class="dot ${c}"></span><b>${a}</b><span>${b}</span></div>`).join("")}</div>
+<div class="sec">Regeln</div>
+<div class="chk">${[["Max. 3 Farben","Ein Akzent reicht"],["Dünn auf dünn","Grober Strick allein oder unter Mantel"],["Leder abstimmen","Gürtel wie Schuhe"],["Weit statt eng","Hose locker, Mantel lang"]].map(([a,b])=>`<div class="ck"><b>${a}</b><span>${b}</span></div>`).join("")}</div>
+<div class="sec">Winter-Formel</div>
+<div class="wf">${[["n1","Mantel"],["n16","Feiner Strick"],["n4","Weste bei Kälte"]].map(([k,l],i)=>`${i?'<span class="ar">+</span>':""}<div class="wi">${ph(k)}<span>${l}</span></div>`).join("")}</div>
+${sug.length?`<div class="sec">Kandidaten zum Aussortieren</div><div class="out">${sug.map(k=>`<button class="ot" data-item="${k}">${ph(k)}<span>${esc(I[k].n)}</span></button>`).join("")}</div>`:""}
+${outs.length?`<div class="sec">Aussortiert</div><div class="out">${outs.map(k=>`<button class="ot dim" data-item="${k}">${ph(k)}<span>${esc(I[k].n)}</span></button>`).join("")}</div>`:""}`};
+
+/* Studio */
+const SLOTS=[["o","Jacke",k=>I[k].c==="jacken"||I[k].f.k==="kcard",1],["t","Oberteil",k=>["strick","hemden","tshirts"].includes(I[k].c)&&I[k].f.k!=="kcard",0],["u","Darunter",k=>["tshirts","hemden"].includes(I[k].c),1],["b","Hose",k=>["hosen","jeans","shorts"].includes(I[k].c),0],["f","Schuhe",k=>I[k].c==="schuhe",0]];
+const B={s:{o:"o4",t:"k9",b:"p8",f:"z1"}};
+const THICK=["k1","k2","k7","k16","n23"],THIN=["o2","o5","o7","n12"];
+function studioWarn(){const s=B.s;const w=[];
+  if(s.o&&THIN.includes(s.o)&&THICK.includes(s.t)) w.push("Dicker Strick unter dünner Jacke");
+  if(s.u&&s.u===s.t) w.push("Gleiches Teil doppelt");
+  if(s.u&&I[s.t].c!=="strick"&&I[s.t].f.k!=="shirt") w.push("Darunter passt nur unter Strick oder Hemd");
+  if(s.o==="o6"&&/Leinen/.test(I[s.t].mat||"")) w.push("Leinen unter Daune passt nicht");
+  return w[0]||"";}
+function renderStudio(){
+  const own=OWN().filter(k=>status(k)!=="out");
+  SLOTS.forEach(([k,,f,opt])=>{if(B.s[k]&&!own.includes(B.s[k]))B.s[k]=opt?undefined:own.find(f)});
+  const o={s:B.s};const w=studioWarn();
+  return `<div class="studio"><div class="stage" id="stage">${figure(o)}${w?`<div class="warn">${w}</div>`:""}<div class="acts"><button class="pbtn dark" id="saveOut">Speichern</button><button class="pbtn lite" id="rnd">Zufall</button></div></div><div>${SLOTS.map(([k,l,f,opt])=>{const list=own.filter(f);const cur=B.s[k];return `<div class="slot"><h4>${l}<span>${cur?esc(I[cur].n):"Ohne"}</span></h4><div class="rail">${opt?`<button class="pick none" data-slot="${k}" data-val="" aria-pressed="${!cur}"><div class="ph">Ohne</div></button>`:""}${list.map(x=>`<button class="pick" data-slot="${k}" data-val="${x}" aria-pressed="${cur===x}" aria-label="${esc(I[x].n)}">${ph(x)}</button>`).join("")}</div></div>`}).join("")}</div></div>`;
+}
+
+function renderIns(){
+  if(st.sea==="wunsch"){
+    const ks=Object.keys(NEW).filter(k=>status(k)==="wish").sort((a,b)=>plusN(b)-plusN(a));
+    const bought=Object.keys(NEW).filter(k=>status(k)==="bought");
+    return `<div class="grid" style="margin-top:12px">${ks.map(k=>`<button class="tile" data-item="${k}">${ph(k)}<p class="n">${esc(I[k].n)}</p><p class="plus">+${plusN(k)} Look${plusN(k)===1?"":"s"}</p></button>`).join("")}</div>${bought.length?`<div class="sec">Gekauft</div><div class="grid">${bought.map(k=>`<button class="tile" data-item="${k}">${ph(k)}<p class="n">${esc(I[k].n)}</p></button>`).join("")}</div>`:""}`;
+  }
+  const [key,l,mo,L]=INS.find(x=>x[0]===st.sea);
+  const pieces=[...new Set(L.flatMap(o=>o.ids))].filter(isNew);
+  return `<p class="seas">${mo}</p><div class="hs">${pieces.map(k=>`<button class="bc" data-item="${k}">${ph(k)}<b>${esc(I[k].n)}</b><span>${esc(I[k].why)}</span><em>+${plusN(k)} Look${plusN(k)===1?"":"s"}</em></button>`).join("")}</div><div class="og" style="margin-top:12px">${L.map((o,i)=>card(o,"i:"+IL.indexOf(o))).join("")}</div>`;
+}
+
+function render(){
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===st.v));
+  const T=document.getElementById("title"),M=document.getElementById("meta");
+  const own=OWN();
+  if(st.v==="w"){
+    T.textContent="Garderobe";M.textContent=own.filter(k=>status(k)!=="out").length+" Teile";
+    const cats=CATS.concat([["acc","Accessoires"]]).filter(([c])=>own.some(k=>I[k].c===c));
+    chips.innerHTML=chipRow("cat",[["alle","Alle"],...cats.map(([c,l])=>[c,l,own.filter(k=>I[k].c===c).length])]);
+    const show=st.cat==="alle"?cats:cats.filter(c=>c[0]===st.cat);
+    view.innerHTML=show.map(([c,l])=>`<div class="sec">${l}</div><div class="grid">${own.filter(k=>I[k].c===c).map(k=>{const n=usedIn(k).length;return `<button class="tile${status(k)==="out"?" dim":""}" data-item="${k}">${ph(k)}<p class="n">${esc(I[k].n)}</p>${status(k)==="out"?`<p class="s">Aussortiert</p>`:n?`<p class="s">${n} Outfit${n>1?"s":""}</p>`:""}</button>`}).join("")}</div>`).join("");
+  }else if(st.v==="o"){
+    T.textContent="Outfits";
+    const sv=savedList();
+    const list=st.temp==="eigene"?sv:O.filter(o=>st.temp==="alle"||String(o.t)===st.temp);
+    M.textContent=list.length+" Outfits";
+    chips.innerHTML=chipRow("tp",[["alle","Alle"],...TEMP,...(sv.length?[["eigene","Eigene",sv.length]]:[])]).replace(/data-tp="([^"]+)" aria-pressed="(true|false)"/g,(m,v)=>`data-tp="${v}" aria-pressed="${st.temp===v}"`);
+    view.innerHTML=list.length?`<div class="og">${list.map(o=>card(o,(o.own?"e:":"o:")+(o.own?o.idx:O.indexOf(o)))).join("")}</div>`:`<p class="hint">Im Studio gespeicherte Outfits erscheinen hier.</p>`;
+  }else if(st.v==="b"){
+    T.textContent="Studio";M.textContent="";chips.innerHTML="";view.innerHTML=renderStudio();
+    requestAnimationFrame(()=>document.querySelectorAll(".rail").forEach(r=>{const x=r.querySelector("[aria-pressed=true]");if(x&&(x.offsetLeft+x.offsetWidth>r.scrollLeft+r.clientWidth||x.offsetLeft<r.scrollLeft))r.scrollLeft=x.offsetLeft-r.clientWidth/2;}));
+  }else if(st.v==="i"){
+    T.textContent="Inspiration";M.textContent="";
+    chips.innerHTML=chipRow("se",[["wunsch","Wunschliste",Object.keys(NEW).filter(k=>status(k)==="wish").length],...INS.map(([k,l])=>[k,l])]).replace(/data-se="([^"]+)" aria-pressed="(true|false)"/g,(m,v)=>`data-se="${v}" aria-pressed="${st.sea===v}"`);
+    view.innerHTML=renderIns();
+  }else{T.textContent="Stil";M.textContent="";chips.innerHTML="";view.innerHTML=STIL();}
+}
+const dlg=document.getElementById("sheet"),body=document.getElementById("sheetBody");
+const open=()=>{if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
+let curItem=null;
+function openItem(k){
+  curItem=k;const it=I[k],os=usedIn(k),stt=status(k),nw=!!it.neu;
+  const looks=IL.filter(o=>o.ids.includes(k));
+  body.innerHTML=`<div class="grab"></div><button class="close" aria-label="Schliessen">×</button>${ph(k,"big")}<h2>${esc(it.n)}</h2>
+  ${it.mat?`<dl class="props"><dt>Material</dt><dd>${esc(it.mat)}</dd><dt>Saison</dt><dd>${esc(it.sea)}</dd></dl>`:`<p class="why">${esc(it.why||"")}</p>`}
+  <div class="seg">${(nw&&stt==="wish"?[["wish","Wunschliste"],["bought","Gekauft"]]:nw?[["bought","Behalten"],["out","Aussortieren"],["wish","Wunschliste"]]:[["keep","Behalten"],["out","Aussortieren"]]).map(([v,l])=>`<button data-st="${v}" aria-pressed="${stt===v}">${l}</button>`).join("")}</div>
+  ${it.note?`<div class="note">${esc(it.note)}</div>`:""}
+  ${it.q&&stt!=="bought"?`<p><a class="zl" href="${Z(it.q)}" target="_blank" rel="noopener">Auf Zalando ansehen ↗</a></p>`:""}
+  ${os.length?`<div class="sec" style="margin-top:14px">In ${os.length} Outfit${os.length===1?"":"s"}</div><div class="mini">${os.map(o=>`<button data-out="${o.own?"e:"+o.idx:"o:"+O.indexOf(o)}"><div class="ph mf">${figOf(o)}</div><p class="n">${esc(o.n)}</p></button>`).join("")}</div>`:""}
+  ${looks.length?`<div class="sec" style="margin-top:14px">In ${looks.length} Inspirations-Look${looks.length===1?"":"s"}</div><div class="mini">${looks.map(o=>`<button data-out="i:${IL.indexOf(o)}"><div class="ph mf">${figOf(o)}</div><p class="n">${esc(o.n)}</p></button>`).join("")}</div>`:""}`;
+  open();
+}
+function openOutfit(ref){
+  const [src,i]=ref.split(":"),o=src==="i"?IL[+i]:src==="e"?savedList()[+i]:O[+i];curItem=null;
+  body.innerHTML=`<div class="grab"></div><button class="close" aria-label="Schliessen">×</button><div class="ph big bf">${figOf(o)}</div><h2>${esc(o.n)}</h2><div class="tags" style="margin-left:0"><span class="tag">${tempL(o.t)}</span></div>${o.why?`<p class="why">${esc(o.why)}</p>`:""}
+  <ul class="pieces">${o.ids.map(k=>`<li data-item="${k}">${ph(k)}<div><div class="k">${ROLE(o,k)}</div><div>${esc(I[k].n)}${badge(k)}</div></div></li>`).join("")}</ul>
+  ${o.ids.every(owned)?`<button class="pbtn lite" data-edit="${ref}" style="margin-top:8px">Im Studio anpassen</button>`:""}${src==="e"?`<br><button class="del" data-delout="${i}">Outfit löschen</button>`:""}`;
+  open();
+}
+document.addEventListener("click",e=>{
+  const t=e.target;
+  const tab=t.closest(".tab");if(tab){st.v=tab.dataset.v;save();render();scrollTo(0,0);return}
+  const c=t.closest("[data-cat]");if(c){st.cat=c.dataset.cat;save();render();return}
+  const tp=t.closest("[data-tp]");if(tp){st.temp=tp.dataset.tp;save();render();return}
+  const se=t.closest("[data-se]");if(se){st.sea=se.dataset.se;save();render();return}
+  if(t.closest(".close")){dlg.close();return}
+  if(t.closest("a"))return;
+  const sb=t.closest("[data-st]");if(sb&&curItem){DB.status[curItem]=sb.dataset.st;dbSave();openItem(curItem);render();return}
+  const pk=t.closest("[data-slot]");if(pk){const k=pk.dataset.slot,v=pk.dataset.val;B.s[k]=v||undefined;const y=scrollY;render();scrollTo(0,y);return}
+  if(t.closest("#rnd")){const own=OWN().filter(k=>status(k)!=="out");const pool=O.filter(o=>o.ids.every(k=>own.includes(k)));const o=pool[Math.floor(Math.random()*pool.length)];if(o){B.s={...o.s};delete B.s.a;}const y=scrollY;render();scrollTo(0,y);return}
+  if(t.closest("#saveOut")){DB.cnt=(DB.cnt||DB.saved.length)+1;const n="Eigenes Outfit "+DB.cnt;const s={};["o","t","u","b","f"].forEach(k=>{if(B.s[k])s[k]=B.s[k]});const J=s.o?I[s.o]:null;const tt=!J?(["hemden","tshirts"].includes(I[s.t].c)?4:3):(J.f.k==="puffer"&&!J.f.vest)?1:(J.f.k==="coat"||["o1","o3","o4","n31","n4"].includes(s.o))?2:3;DB.saved.push({n,s,t:tt});dbSave();const b=t.closest("#saveOut");b.textContent="Gespeichert";setTimeout(()=>{b.textContent="Speichern"},1400);return}
+  const ed=t.closest("[data-edit]");if(ed){const [src,i]=ed.dataset.edit.split(":");const o=src==="i"?IL[+i]:src==="e"?savedList()[+i]:O[+i];B.s={};["o","t","u","b","f"].forEach(k=>{if(o.s[k])B.s[k]=o.s[k]});dlg.close();st.v="b";save();render();scrollTo(0,0);return}
+  const dl=t.closest("[data-delout]");if(dl){DB.saved.splice(+dl.dataset.delout,1);dbSave();dlg.close();render();return}
+  const it=t.closest("[data-item]");if(it){openItem(it.dataset.item);return}
+  const o=t.closest("[data-out]");if(o){openOutfit(o.dataset.out);return}
+});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+render();
+addEventListener("claude:export",e=>e.detail.setRows("#view",OWN().map(k=>({Teil:I[k].n,Kategorie:catName(I[k].c),Status:status(k),Outfits:usedIn(k).map(o=>o.n).join(", ")}))));
+}
+</script>
+</body>
+</html>
