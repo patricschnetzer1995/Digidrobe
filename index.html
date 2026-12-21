@@ -142,11 +142,12 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-c
 @media(max-width:560px){.tab{flex-direction:column;gap:2px;font-size:10.5px;padding:6px 4px;min-height:50px;flex:1}}
 </style>
 <nav class="tabs" role="tablist">
-  <button class="tab" role="tab" data-v="w" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a2 2 0 1 1 2 2c-1 .3-2 1-2 2l8.5 5.2c.9.6.5 2-.6 2H4.1c-1.1 0-1.5-1.4-.6-2L12 9"/></svg>Garderobe</button>
+  <button class="tab" role="tab" data-v="h" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12h2.2M19 12h2.2M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></svg>Heute</button>
+  <button class="tab" role="tab" data-v="w" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a2 2 0 1 1 2 2c-1 .3-2 1-2 2l8.5 5.2c.9.6.5 2-.6 2H4.1c-1.1 0-1.5-1.4-.6-2L12 9"/></svg>Schrank</button>
   <button class="tab" role="tab" data-v="o" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="9" rx="2"/><rect x="3" y="14.5" width="18" height="6.5" rx="2"/></svg>Outfits</button>
   <button class="tab" role="tab" data-v="b" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v10M7 12h10"/><circle cx="12" cy="12" r="9"/></svg>Studio</button>
-  <button class="tab" role="tab" data-v="i" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Inspiration</button>
-  <button class="tab" role="tab" data-v="s" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>Wunschliste</button>
+  <button class="tab" role="tab" data-v="i" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Inspo</button>
+  <button class="tab" role="tab" data-v="s" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>Wünsche</button>
 </nav>
 
 <style>
@@ -172,6 +173,8 @@ dialog::backdrop{background:rgba(20,20,18,.35)}
 .pieces .ph{width:48px;flex:none;border-radius:8px}
 .pieces .k{font-size:12px;color:var(--muted)}
 </style>
+<div id="splash" aria-hidden="true"><div class="spl"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#2f7a5f"/><stop offset="1" stop-color="#0f3a2c"/></linearGradient><linearGradient id="spc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ec"/><stop offset="1" stop-color="#e9dcc4"/></linearGradient></defs><rect width="512" height="512" rx="115" fill="url(#spg)"/><g fill="none" stroke="url(#spc)" stroke-width="48" stroke-linejoin="round"><path d="M286,131 L286,381 L316,381 A72,125 0 0 0 316,131 Z"/><path d="M226,131 L226,381 L196,381 A72,125 0 0 1 196,131 Z"/></g></svg><b>Digidrobe</b></div></div>
+<script>(function(){var sp=document.getElementById("splash");var seen=false;try{seen=sessionStorage.getItem("gwsp")==="1";sessionStorage.setItem("gwsp","1")}catch(e){}if(seen){sp.remove();return}setTimeout(function(){sp.classList.add("go");setTimeout(function(){sp.remove()},450)},750)})()</script>
 <dialog id="sheet"><div class="sheet" id="sheetBody"></div></dialog>
 
 <script>
@@ -682,19 +685,20 @@ const INS=[
 const IL=[];INS.forEach(([key,,,L])=>L.forEach(o=>{o.sea=key;IL.push(o)}));
 
 /* ---------- Status & eigene Outfits ---------- */
-const DB={status:{},saved:[]};
+const DB={status:{},saved:[],wi:{},wo:{},rate:{}};
 try{Object.assign(DB,JSON.parse(localStorage.getItem("gw3")||"{}"))}catch(e){}
+["wi","wo","rate"].forEach(k=>{if(!DB[k]||typeof DB[k]!=="object")DB[k]={}});
 let CDB=null,docRef=null,ready=false;
 const dbSave=()=>{try{localStorage.setItem("gw3",JSON.stringify(DB))}catch(e){}
-  if(docRef&&ready) docRef.set({status:DB.status,saved:DB.saved,cnt:DB.cnt||0}).catch(()=>{});};
+  if(docRef&&ready) docRef.set({status:DB.status,saved:DB.saved,cnt:DB.cnt||0,wi:DB.wi,wo:DB.wo,rate:DB.rate}).catch(()=>{});};
 (async()=>{try{
   const w=window.claude;if(!w||!w.use)return;
   CDB=await w.use("db");if(!CDB)return;
   docRef=CDB.doc("app/state");
   docRef.onSnapshot(snap=>{
-    if(snap.exists){const d=snap.data();DB.status={...(d.status||{})};DB.saved=[...(d.saved||[])];DB.cnt=d.cnt||0;try{localStorage.setItem("gw3",JSON.stringify(DB))}catch(e){}
+    if(snap.exists){const d=snap.data();DB.status={...(d.status||{})};DB.saved=[...(d.saved||[])];DB.cnt=d.cnt||0;DB.wi={...(d.wi||{})};DB.wo={...(d.wo||{})};DB.rate={...(d.rate||{})};try{localStorage.setItem("gw3",JSON.stringify(DB))}catch(e){}
       if(!(dlg&&dlg.open))render();ready=true;}
-    else if(!snap.metadata||!snap.metadata.fromCache){ready=true;if(Object.keys(DB.status).length||DB.saved.length)dbSave();}
+    else if(!snap.metadata||!snap.metadata.fromCache){ready=true;if(Object.keys(DB.status).length||DB.saved.length||Object.keys(DB.wo).length||Object.keys(DB.rate).length)dbSave();}
   },()=>{});
 }catch(e){}})();
 const status=k=>DB.status[k]||(I[k].neu?"wish":"keep");
@@ -714,10 +718,14 @@ function figure(o){
   const fl=(it,key)=>{const f=it.f;if(!f.p)return it.col;d+=pat(id+key,f.p,it.col);return `url(#${id+key})`};
   const tFill=fl(T,"t"),pFill=fl(P,"p");
   const sh=P.f.shorts,w=P.f.wide?6:2,hem=F.f.k==="loafer"?352:358,pc=P.col,dp=det(pc);
-  s+=`<rect x="92" y="44" width="16" height="32" rx="6" fill="${shade(SKIN,-10)}"/>`;
-  s+=`<ellipse cx="100" cy="30" rx="14" ry="17" fill="${SKIN}"/>`;
-  if(A&&A.f.k==="beanie") s+=`<path d="M85,28 Q85,8 100,8 Q115,8 115,28Z" fill="${A.col}"/><rect x="84" y="22" width="32" height="9" rx="3" fill="${shade(A.col,-12)}"/>`;
-  else s+=`<path d="M86,26 Q86,11 100,11 Q114,11 114,26 Q110,19 100,19 Q90,19 86,26Z" fill="${HAIR}"/>`;
+  s+=`<path d="M90,46 L110,46 L111,76 Q100,80 89,76Z" fill="${shade(SKIN,-8)}"/><path d="M90,58 Q100,64 110,58 L110,52 L90,52Z" fill="${shade(SKIN,-22)}" opacity=".55"/>`;
+  s+=`<g transform="translate(100,58) scale(1.13) translate(-100,-58)">`;
+  s+=`<ellipse cx="83.5" cy="35" rx="3.2" ry="5.5" fill="${shade(SKIN,-6)}"/><ellipse cx="116.5" cy="35" rx="3.2" ry="5.5" fill="${shade(SKIN,-6)}"/>`;
+  s+=`<path d="M100,10 C112,10 118.5,19 118.5,32 C118.5,46 110,56 100,56 C90,56 81.5,46 81.5,32 C81.5,19 88,10 100,10Z" fill="${SKIN}"/>`;
+  s+=`<path d="M100,10 C112,10 118.5,19 118.5,32 C118.5,46 110,56 100,56 C106,50 110,42 110,32 C110,20 106,13 100,10Z" fill="#000" opacity=".06"/>`;
+  if(A&&A.f.k==="beanie") s+=`<path d="M81,31 Q80,4 100,4 Q120,4 119,31Z" fill="${A.col}"/><rect x="79.5" y="23" width="41" height="11" rx="4" fill="${shade(A.col,-12)}"/>`;
+  else s+=`<path d="M81.2,31 C79.5,13 89,6 101,6 C113,6 121,13 118.8,31 C117,23 113,18 106,17 C99,21 90,20 85,19 C82.5,22 81.6,26 81.2,31Z" fill="${HAIR}"/><path d="M88,11 Q100,7 112,11" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/>`;
+  s+=`</g>`;
   const lb=sh?262:hem;
   s+=`<path d="M61,200 L100,200 L99,232 L${sh?96:97+w},${lb} L${sh?63:69-w},${lb} L62,232Z" fill="${pFill}" ${ST}/><path d="M100,200 L139,200 L138,232 L${sh?137:131+w},${lb} L${sh?104:103-w},${lb} L101,232Z" fill="${pFill}" ${ST}/>`;
   s+=`<path d="M61,200 L100,200 L99,232 L${sh?96:97+w},${lb} L${sh?63:69-w},${lb} L62,232Z" fill="url(#gH)"/><path d="M100,200 L139,200 L138,232 L${sh?137:131+w},${lb} L${sh?104:103-w},${lb} L101,232Z" fill="url(#gH)"/>`;
@@ -775,9 +783,9 @@ function figure(o){
       if(ok==="kcard") for(let y=110;y<end-6;y+=24) s+=`<circle cx="86" cy="${y}" r="2.4" fill="#1d1d1e"/>`;}
   }
   const gl=A&&A.f.k==="gloves"?A.col:SKIN;
-  hands.forEach(([x,y])=>s+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="9" fill="${gl}"/>`);
+  hands.forEach(([x,y])=>s+=`<path d="M${x-7},${y-8} Q${x},${y-11} ${x+7},${y-8} L${x+8},${y+4} Q${x},${y+14} ${x-8},${y+4}Z" fill="${gl}"/>`);
   if(A&&A.f.k==="scarf") s+=`<path d="M83,60 Q100,78 117,60 L119,74 Q100,92 81,74Z" fill="${A.col}" ${ST}/><path d="M86,74 L82,170 L98,172 L100,80Z" fill="${A.col}" ${ST}/><path d="M82,162 L98,164" stroke="${det(A.col)}" stroke-width="1"/>`;
-  return `<svg viewBox="0 0 200 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${d}</defs>${s}</svg>`;
+  return `<svg viewBox="0 -8 200 388" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${d}</defs>${s}</svg>`;
 }
 function feet(F,hem){
   const f=F.f,c=F.col,so=f.sole||"#1a1a1b";let s="";
@@ -795,14 +803,15 @@ const FIG=new Map();const figOf=o=>{const key=JSON.stringify(o.s)+(o.tuck?1:0);i
 const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const catName=c=>c==="acc"?"Accessoires":(CATS.find(x=>x[0]===c)||[0,c])[1];
 const usedIn=k=>O.concat(savedList()).filter(o=>o.ids.includes(k));
-const st={v:"w",cat:"alle",temp:"alle",sea:"winter",wc:"alle"};
+const st={v:"h",cat:"alle",temp:"alle",sea:"winter",wc:"alle",ht:"auto",hid:0};
 try{Object.assign(st,JSON.parse(localStorage.getItem("gw2")||"{}"))}catch(e){}
 if(!["w","o","b","i","s"].includes(st.v))st.v="w";
 if(st.cat!=="alle"&&!CATS.some(c=>c[0]===st.cat)&&st.cat!=="acc")st.cat="alle";
 if(!["alle","eigene","1","2","3","4","5"].includes(st.temp))st.temp="alle";
 if(!INS.map(x=>x[0]).includes(st.sea))st.sea="winter";
 if(typeof st.wc!=="string")st.wc="alle";
-const save=()=>{try{localStorage.setItem("gw2",JSON.stringify({v:st.v,cat:st.cat,temp:st.temp,sea:st.sea,wc:st.wc}))}catch(e){}};
+const save=()=>{try{localStorage.setItem("gw2",JSON.stringify({cat:st.cat,temp:st.temp,sea:st.sea,wc:st.wc}))}catch(e){}};
+st.v="h";st.ht="auto";
 const view=document.getElementById("view"),chips=document.getElementById("chips");
 const Z=q=>"https://www.zalando.ch/katalog/?q="+encodeURIComponent(q);
 const ph=(k,cls="")=>`<div class="ph ${cls}">${ART[k]}</div>`;
@@ -810,16 +819,89 @@ const ROLE=(o,k)=>k===o.s.o?"Jacke":k===o.s.t?"Oberteil":k===o.s.u?"Darunter":k=
 const badge=k=>isNew(k)?`<span class="bd bn">Neu</span>`:"";
 const tempL=t=>TEMP.find(x=>x[0]==String(t))[1];
 const ownCount=o=>o.ids.filter(owned).length;
-const card=(o,ref)=>`<button class="ocard" data-out="${ref}"><div class="fg">${figOf(o)}</div><div class="oi"><p class="n">${esc(o.n)}</p><div class="tags"><span class="tag">${tempL(o.t)}</span>${o.sea?`<span class="tag">Hast du ${ownCount(o)}/${o.ids.length}</span>`:""}</div><ul class="stk">${o.ids.map(k=>`<li${status(k)==="out"?' class="dim"':""}>${ph(k)}<div class="nm">${esc(I[k].n)}${badge(k)}</div></li>`).join("")}</ul></div></button>`;
+const card=(o,ref)=>`<button class="ocard${rate(o)<0?" dim":""}" data-out="${ref}"><div class="fg">${figOf(o)}</div><div class="oi"><p class="n">${rate(o)>0?'<span class="fav">♥</span>':""}${esc(o.n)}</p><div class="tags"><span class="tag">${tempL(o.t)}</span>${o.sea?`<span class="tag">Hast du ${ownCount(o)}/${o.ids.length}</span>`:""}</div><ul class="stk">${o.ids.map(k=>`<li${status(k)==="out"?' class="dim"':""}>${ph(k)}<div class="nm">${esc(I[k].n)}${badge(k)}</div></li>`).join("")}</ul></div></button>`;
 const chipRow=(key,opts)=>opts.map(([v,l,n])=>`<button class="chip" data-${key}="${v}" aria-pressed="${st[key==="tp"?"temp":key==="se"?"sea":"cat"]===v}">${l}${n!==undefined?`<span>${n}</span>`:""}</button>`).join("");
 const plusN=k=>IL.filter(o=>o.ids.includes(k)).length;
+
+/* ---------- Heute, getragen, Bewertung, Reise ---------- */
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const daysSince=ds=>ds?Math.max(0,Math.round((new Date(today())-new Date(ds))/864e5)):null;
+const agoL=n=>n===null?"Noch nie getragen":n===0?"Heute getragen":n===1?"Gestern getragen":"Vor "+n+" Tagen getragen";
+const tierOf=t=>t<0?1:t<10?2:t<18?3:t<25?4:5;
+const MONTH_T=[2,2,2,3,3,4,4,4,3,3,2,2];
+const WX={0:"Klar",56:"Eisregen",57:"Eisregen",66:"Eisregen",67:"Eisregen",77:"Schneegriesel",96:"Gewitter",99:"Gewitter",1:"Sonnig",2:"Leicht bewölkt",3:"Bewölkt",45:"Nebel",48:"Nebel",51:"Niesel",53:"Niesel",55:"Niesel",61:"Regen",63:"Regen",65:"Starker Regen",71:"Schnee",73:"Schnee",75:"Starker Schnee",80:"Schauer",81:"Schauer",82:"Starke Schauer",85:"Schneeschauer",86:"Schneeschauer",95:"Gewitter"};
+let W=null;try{const c=JSON.parse(localStorage.getItem("gwx")||"null");if(c&&Date.now()-c.at<36e5)W=c}catch(e){}
+let wxBusy=false;
+function loadWeather(){
+  if(wxBusy||(W&&Date.now()-W.at<18e5))return;wxBusy=true;
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=47.23&longitude=8.82&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FZurich&forecast_days=1")
+  .then(r=>r.json()).then(j=>{W={at:Date.now(),now:Math.round(j.current.temperature_2m),feel:Math.round(j.current.apparent_temperature),code:j.current.weather_code,max:Math.round(j.daily.temperature_2m_max[0]),min:Math.round(j.daily.temperature_2m_min[0])};
+    try{localStorage.setItem("gwx",JSON.stringify(W))}catch(e){}if(st.v==="h"&&!(dlg&&dlg.open))render();}).catch(()=>{}).finally(()=>{wxBusy=false});
+}
+const autoTier=()=>W?tierOf(.6*W.min+.4*W.max):MONTH_T[new Date().getMonth()];
+const curTier=()=>st.ht==="auto"?autoTier():+st.ht;
+const allOuts=()=>O.map((o,i)=>[o,"o:"+i]).concat(savedList().map(o=>[o,"e:"+o.idx]));
+const fitsT=(o,t)=>{const [a,b]=rng(o.ids);return o.t===t||(a<=t&&t<=b)};
+const usable=o=>o.ids.every(k=>owned(k)&&status(k)!=="out");
+const rate=o=>DB.rate[o.n]||0;
+function seedR(str){let h=2166136261;for(const ch of str)h=Math.imul(h^ch.charCodeAt(0),16777619);return ((h>>>0)%1000)/1000}
+function suggest(t,n=3){
+  const pool=allOuts().filter(([o])=>usable(o)&&rate(o)>=0&&fitsT(o,t));
+  const sc=([o])=>{const dw=daysSince(DB.wo[o.n]);const di=o.ids.map(k=>{const d=daysSince(DB.wi[k]);return d===null?21:Math.min(d,21)});
+    if(wornToday(o))return 100;
+    return (o.t===t?2:0)+rate(o)*3+(dw===null?2:Math.min(dw,14)/7)+di.reduce((a,b)=>a+b,0)/di.length/10-(dw!==null&&dw<2?4:0)+seedR(today()+o.n)*1.6};
+  const sorted=pool.sort((a,b)=>sc(b)-sc(a)),out=[];
+  for(const x of sorted){if(out.length>=n)break;if(out.some(([y])=>y.s.t===x[0].s.t||y.s.b===x[0].s.b&&y.s.o===x[0].s.o))continue;out.push(x)}
+  for(const x of sorted){if(out.length>=n)break;if(!out.includes(x))out.push(x)}
+  return out;
+}
+function markWorn(o){const d=today();DB.wp=DB.wp||{};const prev={};o.ids.forEach(k=>{prev[k]=DB.wi[k]||null;DB.wi[k]=d});DB.wp[o.n]=prev;DB.wo[o.n]=d;dbSave()}
+function unWorn(o){const prev=(DB.wp||{})[o.n]||{};o.ids.forEach(k=>{if(DB.wi[k]===today()){if(prev[k])DB.wi[k]=prev[k];else delete DB.wi[k]}});delete DB.wo[o.n];if(DB.wp)delete DB.wp[o.n];dbSave()}
+const wornToday=o=>DB.wo[o.n]===today();
+const thumbs=o=>`<div class="rt"><button class="rb${rate(o)===1?" on":""}" data-rate="1" data-on="${esc(o.n)}" aria-label="Gefällt mir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H4V10h3zm0 0 4-7a2 2 0 0 1 2.6 1.9L13 9h5.6a2 2 0 0 1 2 2.3l-1.3 7.5a2 2 0 0 1-2 1.7H7"/></svg></button><button class="rb${rate(o)===-1?" on":""}" data-rate="-1" data-on="${esc(o.n)}" aria-label="Ausblenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V3h3v11h-3zm0 0-4 7a2 2 0 0 1-2.6-1.9L11 15H5.4a2 2 0 0 1-2-2.3l1.3-7.5a2 2 0 0 1 2-1.7H17"/></svg></button></div>`;
+const wornBtn=(o,ref)=>`<button class="pbtn ${wornToday(o)?"lite":"dark"} wb" data-worn="${ref}">${wornToday(o)?"Heute getragen ✓":"Heute getragen"}</button>`;
+function renderToday(){
+  const t=curTier(),sug=suggest(t);
+  const wx=W?`<div class="wx"><div class="wt">${W.now}°</div><div><b>${WX[W.code]||"Heute"}</b><span>${W.min}° bis ${W.max}° · gefühlt ${W.feel}°</span></div></div>`:`<div class="wx"><div><b>Kein Wetter geladen</b><span>Vorschläge nach Jahreszeit</span></div></div>`;
+  const neglected=OWN().filter(k=>status(k)!=="out"&&!["acc"].includes(I[k].c)&&rng([k])[0]<=t&&t<=rng([k])[1]).map(k=>[k,daysSince(DB.wi[k])]).filter(([,d])=>d===null||d>=14).sort((a,b)=>(b[1]===null?999:b[1])-(a[1]===null?999:a[1])).slice(0,10);
+  const anyWorn=Object.keys(DB.wi).length>0;
+  return wx+`<div class="hc">${sug.length?sug.map(([o,ref])=>`<div class="tc"><button class="tfig" data-out="${ref}">${figOf(o)}</button><div class="tin"><p class="n">${esc(o.n)}</p><p class="s">${esc(o.why||"")}</p><p class="s">${agoL(daysSince(DB.wo[o.n]))}</p><div class="tact">${wornBtn(o,ref)}${thumbs(o)}</div></div></div>`).join(""):`<p class="hint">Für diese Temperatur gibt es noch keine Outfits aus deinem Schrank.</p>`}</div>`
+  +(anyWorn&&neglected.length?`<div class="sec">Lange nicht getragen</div><div class="hs">${neglected.map(([k,d])=>`<button class="bc sm" data-item="${k}">${ph(k)}<b>${esc(I[k].n)}</b><span>${d===null?"Noch nie":d+" Tage"}</span></button>`).join("")}</div>`:"")
+  +`<button class="trip" id="tripBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2.5"/><path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2M4 12h16"/></svg><span><b>Reise planen</b><em>Packliste mit Outfits</em></span><i>›</i></button>`;
+}
+const TRIP={d:5,t:3};
+function planTrip(d,t){
+  const pool=allOuts().filter(([o])=>usable(o)&&rate(o)>=0&&fitsT(o,t)).sort((a,b)=>rate(b[0])-rate(a[0])||(b[0].t===t)-(a[0].t===t));
+  if(!pool.length)return {days:[],items:[]};
+  const chosen=[],items=new Set();
+  const n=Math.min(pool.length,Math.max(2,Math.ceil(d*0.6)));
+  while(chosen.length<n){let best=null,bs=-1e9;
+    for(const x of pool){if(chosen.includes(x))continue;const nw=x[0].ids.filter(k=>!items.has(k)).length;const sc=-nw*2+rate(x[0])*2+(x[0].t===t?1:0);if(sc>bs){bs=sc;best=x}}
+    if(!best)break;chosen.push(best);best[0].ids.forEach(k=>items.add(k));}
+  const days=[];for(let i=0;i<d;i++)days.push(chosen[i%chosen.length]);
+  return {days,items:[...items]};
+}
+function openTrip(){
+  const r=planTrip(TRIP.d,TRIP.t);curItem=null;navList=[];curRef=null;navPos=-1;
+  const grp=CATS.concat([["acc","Accessoires"]]).map(([c,l])=>[l,r.items.filter(k=>I[k].c===c)]).filter(([,a])=>a.length);
+  body.innerHTML=`<div class="grab"></div><button class="close" aria-label="Schliessen">×</button><h2>Reise planen</h2>
+  <div class="stp"><span>Tage</span><div><button data-trip="d-">−</button><b>${TRIP.d}</b><button data-trip="d+">+</button></div></div>
+  <div class="chips tch">${TEMP.map(([v,l])=>`<button class="chip" data-trip="t${v}" aria-pressed="${String(TRIP.t)===v}">${l}</button>`).join("")}</div>
+  ${r.items.length?`<div class="sec">Einpacken · ${r.items.length} Teile</div>${grp.map(([l,a])=>`<div class="pk"><span>${l}</span><div>${a.map(k=>`<button class="pki" data-item="${k}">${ph(k)}</button>`).join("")}</div></div>`).join("")}
+  <div class="sec">Outfits pro Tag</div><div class="mini">${r.days.map(([o,ref],i)=>`<button data-out="${ref}"><div class="ph mf">${figOf(o)}</div><p class="n">Tag ${i+1}</p></button>`).join("")}</div>`:`<p class="hint">Für diese Temperatur gibt es noch keine Outfits aus deinem Schrank.</p>`}`;
+  open();
+}
+let navList=[],navPos=-1;
 
 const WISH=()=>{
   const all=Object.keys(NEW).filter(k=>status(k)==="wish");
   const ks=(st.wc==="alle"?all:all.filter(k=>I[k].c===st.wc)).sort((a,b)=>plusN(b)-plusN(a)||TR[a][0]-TR[b][0]);
   const bought=Object.keys(NEW).filter(k=>status(k)==="bought"&&(st.wc==="alle"||I[k].c===st.wc));
   const tile=k=>`<button class="tile" data-item="${k}">${ph(k)}<p class="n">${esc(I[k].n)}</p><p class="s">${rngL(TR[k])}</p>${plusN(k)?`<p class="plus">+${plusN(k)} Look${plusN(k)===1?"":"s"}</p>`:""}</button>`;
-  return (ks.length?`<div class="grid" style="margin-top:12px">${ks.map(tile).join("")}</div>`:`<p class="hint">Hier ist nichts mehr offen.</p>`)+(bought.length?`<div class="sec">Gekauft</div><div class="grid">${bought.map(k=>`<button class="tile" data-item="${k}">${ph(k)}<p class="n">${esc(I[k].n)}</p></button>`).join("")}</div>`:"");
+  const top=all.slice().sort((a,b)=>plusN(b)-plusN(a))[0];
+  const hero=top&&st.wc==="alle"&&plusN(top)?`<div class="hero"><div class="hl">Top-Kauf</div><button class="hph" data-item="${top}">${ph(top)}</button><div class="hb"><b>${esc(I[top].n)}</b><span>${esc(I[top].why||"")}</span><em>Bringt dir ${plusN(top)} neue Looks</em>${I[top].q?`<a class="pbtn dark hz" href="${Z(I[top].q)}" target="_blank" rel="noopener">Auf Zalando ansehen</a>`:""}</div></div>`:"";
+  const rest=hero?ks.filter(k=>k!==top):ks;
+  return hero+(rest.length?`<div class="grid" style="margin-top:12px">${rest.map(tile).join("")}</div>`:`<p class="hint">Hier ist nichts mehr offen.</p>`)+(bought.length?`<div class="sec">Gekauft</div><div class="grid">${bought.map(k=>`<button class="tile" data-item="${k}">${ph(k)}<p class="n">${esc(I[k].n)}</p></button>`).join("")}</div>`:"");
 };
 
 /* Studio */
@@ -844,14 +926,20 @@ function renderStudio(){
 function renderIns(){
   const [key,l,mo,L]=INS.find(x=>x[0]===st.sea);
   const pieces=[...new Set(L.flatMap(o=>o.ids))].filter(isNew);
-  return `<p class="seas">${mo}</p><div class="hs">${pieces.map(k=>`<button class="bc" data-item="${k}">${ph(k)}<b>${esc(I[k].n)}</b><span>${esc(I[k].why)}</span><em>+${plusN(k)} Look${plusN(k)===1?"":"s"}</em></button>`).join("")}</div><div class="og" style="margin-top:12px">${L.map((o,i)=>card(o,"i:"+IL.indexOf(o))).join("")}</div>`;
+  return `<p class="seas">${mo}</p><div class="hs">${pieces.map(k=>`<button class="bc" data-item="${k}">${ph(k)}<b>${esc(I[k].n)}</b><span>${esc(I[k].why)}</span><em>+${plusN(k)} Look${plusN(k)===1?"":"s"}</em></button>`).join("")}</div><div class="og" style="margin-top:12px">${L.filter(o=>rate(o)>=0).sort((a,b)=>rate(b)-rate(a)).map((o,i)=>card(o,"i:"+IL.indexOf(o))).join("")}</div>`;
 }
 
+let lastV=null;
 function render(){
   document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===st.v));
   const T=document.getElementById("title"),M=document.getElementById("meta");
   const own=OWN();
-  if(st.v==="w"){
+  if(lastV!==st.v){view.classList.remove("fade");void view.offsetWidth;view.classList.add("fade");lastV=st.v}
+  if(st.v==="h"){
+    T.textContent="Heute";M.textContent=W?"Rapperswil-Jona":"";
+    chips.innerHTML=[["auto","Auto"],...TEMP].map(([v,l])=>`<button class="chip" data-ht="${v}" aria-pressed="${String(st.ht)===v}">${v==="auto"?"Auto · "+tempL(autoTier()):l}</button>`).join("");
+    view.innerHTML=renderToday();loadWeather();
+  }else if(st.v==="w"){
     T.textContent="Garderobe";M.textContent=own.filter(k=>status(k)!=="out").length+" Teile";
     const cats=CATS.concat([["acc","Accessoires"]]).filter(([c])=>own.some(k=>I[k].c===c));
     chips.innerHTML=chipRow("cat",[["alle","Alle"],...cats.map(([c,l])=>[c,l,own.filter(k=>I[k].c===c).length])]);
@@ -860,10 +948,12 @@ function render(){
   }else if(st.v==="o"){
     T.textContent="Outfits";
     const sv=savedList();
-    const list=st.temp==="eigene"?sv:O.filter(o=>st.temp==="alle"||String(o.t)===st.temp);
+    const all=st.temp==="eigene"?sv:O.filter(o=>st.temp==="alle"||String(o.t)===st.temp);
+    const hidden=all.filter(o=>rate(o)<0);
+    const list=all.filter(o=>st.hid||rate(o)>=0).sort((a,b)=>rate(b)-rate(a));
     M.textContent=list.length+" Outfits";
     chips.innerHTML=chipRow("tp",[["alle","Alle"],...TEMP,...(sv.length?[["eigene","Eigene",sv.length]]:[])]).replace(/data-tp="([^"]+)" aria-pressed="(true|false)"/g,(m,v)=>`data-tp="${v}" aria-pressed="${st.temp===v}"`);
-    view.innerHTML=list.length?`<div class="og">${list.map(o=>card(o,(o.own?"e:":"o:")+(o.own?o.idx:O.indexOf(o)))).join("")}</div>`:`<p class="hint">Im Studio gespeicherte Outfits erscheinen hier.</p>`;
+    view.innerHTML=(list.length?`<div class="og">${list.map(o=>card(o,(o.own?"e:":"o:")+(o.own?o.idx:O.indexOf(o)))).join("")}</div>`:`<p class="hint">Im Studio gespeicherte Outfits erscheinen hier.</p>`)+(hidden.length?`<button class="del" id="hidT" style="margin-top:14px">${st.hid?"Ausgeblendete wieder verstecken":hidden.length+" ausgeblendet · anzeigen"}</button>`:"");
   }else if(st.v==="b"){
     T.textContent="Studio";M.textContent="";chips.innerHTML="";view.innerHTML=renderStudio();
     requestAnimationFrame(()=>document.querySelectorAll(".rail").forEach(r=>{const x=r.querySelector("[aria-pressed=true]");if(x&&(x.offsetLeft+x.offsetWidth>r.scrollLeft+r.clientWidth||x.offsetLeft<r.scrollLeft))r.scrollLeft=x.offsetLeft-r.clientWidth/2;}));
@@ -878,12 +968,12 @@ function render(){
 }
 const dlg=document.getElementById("sheet"),body=document.getElementById("sheetBody");
 const open=()=>{if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
-let curItem=null;
+let curItem=null,curRef=null;
 function openItem(k){
-  curItem=k;const it=I[k],os=usedIn(k),stt=status(k),nw=!!it.neu;
+  curItem=k;navList=[];curRef=null;navPos=-1;const it=I[k],os=usedIn(k),stt=status(k),nw=!!it.neu;
   const looks=IL.filter(o=>o.ids.includes(k));
   body.innerHTML=`<div class="grab"></div><button class="close" aria-label="Schliessen">×</button>${ph(k,"big")}<h2>${esc(it.n)}</h2>
-  ${it.mat?`<dl class="props"><dt>Material</dt><dd>${esc(it.mat)}</dd><dt>Temperatur</dt><dd>${rngL(TR[k])}</dd></dl>`:`<p class="why">${esc(it.why||"")}</p><dl class="props"><dt>Temperatur</dt><dd>${rngL(TR[k])}</dd></dl>`}
+  ${owned(k)?`<p class="s ago">${agoL(daysSince(DB.wi[k]))}</p>`:""}${it.mat?`<dl class="props"><dt>Material</dt><dd>${esc(it.mat)}</dd><dt>Temperatur</dt><dd>${rngL(TR[k])}</dd></dl>`:`<p class="why">${esc(it.why||"")}</p><dl class="props"><dt>Temperatur</dt><dd>${rngL(TR[k])}</dd></dl>`}
   <div class="seg">${(nw&&stt==="wish"?[["wish","Wunschliste"],["bought","Gekauft"]]:nw?[["bought","Behalten"],["out","Aussortieren"],["wish","Wunschliste"]]:[["keep","Behalten"],["out","Aussortieren"]]).map(([v,l])=>`<button data-st="${v}" aria-pressed="${stt===v}">${l}</button>`).join("")}</div>
   ${it.note?`<div class="note">${esc(it.note)}</div>`:""}
   ${it.q&&stt!=="bought"?`<p><a class="zl" href="${Z(it.q)}" target="_blank" rel="noopener">Auf Zalando ansehen ↗</a></p>`:""}
@@ -891,16 +981,25 @@ function openItem(k){
   ${looks.length?`<div class="sec" style="margin-top:14px">In ${looks.length} Inspirations-Look${looks.length===1?"":"s"}</div><div class="mini">${looks.map(o=>`<button data-out="i:${IL.indexOf(o)}"><div class="ph mf">${figOf(o)}</div><p class="n">${esc(o.n)}</p></button>`).join("")}</div>`:""}`;
   open();
 }
-function openOutfit(ref){
-  const [src,i]=ref.split(":"),o=src==="i"?IL[+i]:src==="e"?savedList()[+i]:O[+i];curItem=null;
-  body.innerHTML=`<div class="grab"></div><button class="close" aria-label="Schliessen">×</button><div class="ph big bf">${figOf(o)}</div><h2>${esc(o.n)}</h2><div class="tags" style="margin-left:0"><span class="tag">${tempL(o.t)}</span></div>${o.why?`<p class="why">${esc(o.why)}</p>`:""}
+function openOutfit(ref,dir){
+  const [src,i]=ref.split(":"),o=src==="i"?IL[+i]:src==="e"?savedList()[+i]:O[+i];curItem=null;curRef=ref;navPos=navList.indexOf(ref);
+  const nav=navList.length>1&&navPos>=0?`<div class="nv"><button data-nav="-1" aria-label="Vorheriges"${navPos===0?" disabled":""}>‹</button><span>${navPos+1} / ${navList.length}</span><button data-nav="1" aria-label="Nächstes"${navPos===navList.length-1?" disabled":""}>›</button></div>`:"";
+  body.innerHTML=`<div class="grab"></div><button class="close" aria-label="Schliessen">×</button><div class="ph big bf${dir?" sl"+(dir>0?"r":"l"):""}">${figOf(o)}</div>${nav}<h2>${esc(o.n)}</h2><div class="tags" style="margin-left:0"><span class="tag">${tempL(o.t)}</span>${usable(o)?`<span class="tag">${agoL(daysSince(DB.wo[o.n]))}</span>`:""}</div>${o.why?`<p class="why">${esc(o.why)}</p>`:""}
+  <div class="tact" style="margin:10px 0 4px">${usable(o)?wornBtn(o,ref):""}${thumbs(o)}</div>
   <ul class="pieces">${o.ids.map(k=>`<li data-item="${k}">${ph(k)}<div><div class="k">${ROLE(o,k)}</div><div>${esc(I[k].n)}${badge(k)}</div></div></li>`).join("")}</ul>
   ${o.ids.every(owned)?`<button class="pbtn lite" data-edit="${ref}" style="margin-top:8px">Im Studio anpassen</button>`:""}${src==="e"?`<br><button class="del" data-delout="${i}">Outfit löschen</button>`:""}`;
-  open();
+  open();if(!dir)dlg.scrollTop=0;
 }
 document.addEventListener("click",e=>{
   const t=e.target;
   const tab=t.closest(".tab");if(tab){st.v=tab.dataset.v;save();render();scrollTo(0,0);return}
+  const hb=t.closest("[data-ht]");if(hb){st.ht=hb.dataset.ht;render();return}
+  if(t.closest("#hidT")){st.hid=st.hid?0:1;render();return}
+  if(t.closest("#tripBtn")){TRIP.t=curTier();openTrip();return}
+  const tr=t.closest("[data-trip]");if(tr){const v=tr.dataset.trip;if(v==="d-")TRIP.d=Math.max(1,TRIP.d-1);else if(v==="d+")TRIP.d=Math.min(21,TRIP.d+1);else TRIP.t=+v.slice(1);const y=dlg.scrollTop;openTrip();dlg.scrollTop=y;return}
+  const rb=t.closest("[data-rate]");if(rb){const n=rb.dataset.on,v=+rb.dataset.rate;if(DB.rate[n]===v)delete DB.rate[n];else DB.rate[n]=v;dbSave();if(dlg.open&&curRef){const y=dlg.scrollTop;openOutfit(curRef,0);dlg.scrollTop=y}render();return}
+  const wb=t.closest("[data-worn]");if(wb){const r=wb.dataset.worn,[src,i]=r.split(":"),o=src==="i"?IL[+i]:src==="e"?savedList()[+i]:O[+i];if(wornToday(o))unWorn(o);else markWorn(o);if(dlg.open&&curRef){const y=dlg.scrollTop;openOutfit(curRef,0);dlg.scrollTop=y}const y=scrollY;render();scrollTo(0,y);return}
+  const nv=t.closest("[data-nav]");if(nv){go(+nv.dataset.nav);return}
   const c=t.closest("[data-cat]");if(c){st.cat=c.dataset.cat;save();render();return}
   const tp=t.closest("[data-tp]");if(tp){st.temp=tp.dataset.tp;save();render();return}
   const wcb=t.closest("[data-wc]");if(wcb){st.wc=wcb.dataset.wc;save();render();return}
@@ -914,9 +1013,16 @@ document.addEventListener("click",e=>{
   const ed=t.closest("[data-edit]");if(ed){const [src,i]=ed.dataset.edit.split(":");const o=src==="i"?IL[+i]:src==="e"?savedList()[+i]:O[+i];B.s={};["o","t","u","b","f"].forEach(k=>{if(o.s[k])B.s[k]=o.s[k]});dlg.close();st.v="b";save();render();scrollTo(0,0);return}
   const dl=t.closest("[data-delout]");if(dl){DB.saved.splice(+dl.dataset.delout,1);dbSave();dlg.close();render();return}
   const it=t.closest("[data-item]");if(it){openItem(it.dataset.item);return}
-  const o=t.closest("[data-out]");if(o){openOutfit(o.dataset.out);return}
+  const o=t.closest("[data-out]");if(o){const box=o.closest(".og,.hc,.mini,.hs");navList=box?[...box.querySelectorAll("[data-out]")].map(x=>x.dataset.out).filter((v,i,a)=>a.indexOf(v)===i):[];if(dlg.open&&o.closest("#sheet"))navList=[];openOutfit(o.dataset.out);return}
 });
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("close",()=>{curRef=null;const y=scrollY;render();scrollTo(0,y)});
+function go(d){if(navPos<0)return;const n=navPos+d;if(n<0||n>=navList.length)return;openOutfit(navList[n],d);dlg.scrollTop=0}
+let tx=null,ty=null;
+dlg.addEventListener("touchstart",e=>{tx=null;if(e.target.closest&&e.target.closest(".mini,.hs,.rail,.pk"))return;if(e.touches.length===1){tx=e.touches[0].clientX;ty=e.touches[0].clientY}},{passive:true});
+dlg.addEventListener("touchend",e=>{if(tx===null||!curRef||navList.length<2)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>60&&Math.abs(dy)<50)go(dx<0?1:-1)},{passive:true});
+document.addEventListener("keydown",e=>{if(dlg.open&&curRef&&(e.key==="ArrowRight"||e.key==="ArrowLeft"))go(e.key==="ArrowRight"?1:-1)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&st.v==="h"&&!dlg.open)render()});
 render();
 addEventListener("claude:export",e=>e.detail.setRows("#view",OWN().map(k=>({Teil:I[k].n,Kategorie:catName(I[k].c),Status:status(k),Outfits:usedIn(k).map(o=>o.n).join(", ")}))));
 }
@@ -944,6 +1050,56 @@ html.dark dialog::backdrop{background:rgba(0,0,0,.6)}
 html.dark .sw i{border-color:rgba(255,255,255,.14)}
 html.dark .ph svg [stroke="rgba(0,0,0,.24)"],html.dark .fg svg [stroke="rgba(0,0,0,.24)"],html.dark .bf svg [stroke="rgba(0,0,0,.24)"],html.dark .stage svg [stroke="rgba(0,0,0,.24)"]{stroke:rgba(255,255,255,.3)}
 </style>
-<script>(function(){var V="1797832639";if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}function chk(){fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(t){t=t.trim();if(t&&t!==V)location.reload()}).catch(function(){})}document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,60000)})()</script>
+<style>
+#splash{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .4s ease}
+#splash.go{opacity:0}
+.spl{display:flex;flex-direction:column;align-items:center;gap:14px;animation:pop .6s cubic-bezier(.2,.8,.2,1)}
+.spl svg{width:92px;height:92px;filter:drop-shadow(0 8px 18px rgba(15,58,44,.28))}
+.spl b{font-size:17px;font-weight:600;letter-spacing:.01em}
+@keyframes pop{from{transform:scale(.86);opacity:0}to{transform:none;opacity:1}}
+.fade{animation:fd .22s ease}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.slr{animation:sr .24s ease}.sll{animation:sll .24s ease}
+@keyframes sr{from{opacity:.2;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes sll{from{opacity:.2;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.wx{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px}
+.wt{font-size:38px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.wx b{display:block;font-size:15px;font-weight:600}.wx span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.hc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -16px 0;padding:2px 16px 6px;scrollbar-width:none}
+.hc::-webkit-scrollbar{display:none}
+.tc{flex:0 0 min(84%,340px);scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px;display:flex;flex-direction:column}
+.tfig{border:0;cursor:pointer;background:linear-gradient(180deg,#f1efea,#e6e2da);border-radius:16px;height:min(44vh,360px);display:flex;align-items:center;justify-content:center;padding:10px 0}
+.tfig svg{height:100%;width:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.14))}
+.tin{padding:10px 4px 2px}.tin .n{font-weight:600;font-size:16px;margin:0}.tin .s{font-size:12.5px;color:var(--muted);margin:3px 0 0}
+.tact{display:flex;align-items:center;gap:8px;margin-top:10px}
+.wb{flex:1;padding:10px 14px;font-size:13.5px}
+.rt{display:flex;gap:6px}
+.rb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.rb svg{width:19px;height:19px}.rb.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bc.sm{flex:0 0 108px}.bc.sm b{font-size:12px}
+.trip{display:flex;align-items:center;gap:12px;width:100%;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.trip svg{width:24px;height:24px;flex:none}.trip span{flex:1}.trip b{display:block;font-size:15px;font-weight:600}.trip em{display:block;font-style:normal;font-size:12.5px;color:var(--muted)}.trip i{font-style:normal;font-size:22px;color:var(--muted)}
+.stp{display:flex;align-items:center;justify-content:space-between;margin:12px 0 4px;font-size:14px}
+.stp div{display:flex;align-items:center;gap:14px}.stp b{min-width:22px;text-align:center;font-size:17px}
+.stp button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.tch{flex-wrap:wrap;margin:8px 0 0;padding:0}
+.pk{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.pk>span{width:84px;flex:none;font-size:12.5px;color:var(--muted);padding-top:6px}
+.pk>div{display:flex;flex-wrap:wrap;gap:6px}
+.pki{width:52px;border:0;background:none;padding:0;cursor:pointer}.pki .ph{border-radius:10px}
+.hero{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;margin-top:12px;position:relative}
+.hl{position:absolute;top:10px;left:12px;z-index:1;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 9px}
+.hph{border:0;background:none;padding:0;cursor:pointer}
+.hb b{display:block;font-size:16px;font-weight:600;line-height:1.25}.hb span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}.hb em{display:block;font-style:normal;font-size:12.5px;font-weight:600;color:#3d5a36;margin:6px 0 10px}
+.hz{display:inline-block;text-decoration:none;font-size:13px;padding:9px 14px;min-height:0}
+.nv{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 -4px;font-size:12.5px;color:var(--muted)}
+.nv button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.nv button:disabled{opacity:.3}
+.fav{color:#b4593f;margin-right:5px}
+.ago{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+html.dark .tfig{background:linear-gradient(180deg,#2a2926,#21201e)}
+html.dark .hb em{color:#9cc08f}
+</style>
+<script>(function(){var V="1797856692";if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}function chk(){fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(t){t=t.trim();if(t&&t!==V)location.reload()}).catch(function(){})}document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,60000)})()</script>
 </body>
 </html>
