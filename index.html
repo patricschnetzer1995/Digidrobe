@@ -258,6 +258,7 @@ const O=[
  {n:"Zopfstrick",s:{t:"k2",u:"t1",b:"j1",f:"z3"},tags:["Übergang","Freizeit"],why:"Cardigan zu, weisses T-Shirt im Ausschnitt, helle Jeans."},
  {n:"Cognac Akzent",s:{t:"k4",b:"j3",f:"z1"},tags:["Übergang","Freizeit"],why:"Eine warme Farbe, alles andere ruhig."},
  {n:"Khaki und Denim",s:{o:"o5",t:"t3",b:"j3",f:"z3"},tags:["Übergang","Freizeit"],why:"Leichtes Khaki über weissem Longsleeve."},
+ {n:"Kobalt und Grau",s:{t:"k14",u:"t1",b:"p8",f:"z3"},tags:["Winter","Freizeit"],why:"Kobalt-Kaschmir, Shirt schaut unten raus, Sneaker."},
  {n:"Tokyo und Schwarz",s:{o:"o7",t:"t1",b:"p3",f:"z3"},tags:["Übergang","Freizeit"],why:"Overshirt offen, lockere schwarze Hose."},
  {n:"Oliv und Denim",s:{t:"k11",u:"t1",b:"j3",f:"z2"},tags:["Winter","Freizeit"],why:"Wollpulli zu Jeans, T-Shirt darunter."},
  {n:"Leinen und Leinen",s:{t:"h2",b:"p5",f:"z6"},tags:["Sommer","Freizeit"],why:"Hellblaues Leinenhemd offen zu weissem Leinen."},
@@ -658,7 +659,7 @@ const ART={};Object.keys(I).forEach(k=>ART[k]=art(k));
 
 /* Temperatur: 1 unter 0, 2 0-10, 3 10-18, 4 über 18 */
 const TEMP=[["1","< 0°"],["2","0–10°"],["3","10–18°"],["4","18–25°"],["5","> 25°"]];
-const TM={"Tokyo und Schwarz":3,"Oliv und Denim":2,"Leinen und Leinen":4,"Camel und Schwarz":2,"Grau in Grau":2,"Troyer und Schwarz":2,"Navy klassisch":2,"Wochenende Grobstrick":2,"Anthrazit entspannt":2,"Kalter Tag":1,"Navy und Beige":3,"Grau und Schwarz":3,"Camel und Denim":3,"Strickpolo":3,"Zopfstrick":3,"Cognac Akzent":3,"Khaki und Denim":3,"Riviera":5,"Navy Leinen":4,"Sand und Shorts":5,"Button-down":4,"Chambray und Sand":5,"Weiss und Sand":5,"Navy und Weiss":5,"Chambray und Chino":4,"Hellblau und Beige":4,"Kontrast":4};
+const TM={"Kobalt und Grau":2,"Tokyo und Schwarz":3,"Oliv und Denim":2,"Leinen und Leinen":4,"Camel und Schwarz":2,"Grau in Grau":2,"Troyer und Schwarz":2,"Navy klassisch":2,"Wochenende Grobstrick":2,"Anthrazit entspannt":2,"Kalter Tag":1,"Navy und Beige":3,"Grau und Schwarz":3,"Camel und Denim":3,"Strickpolo":3,"Zopfstrick":3,"Cognac Akzent":3,"Khaki und Denim":3,"Riviera":5,"Navy Leinen":4,"Sand und Shorts":5,"Button-down":4,"Chambray und Sand":5,"Weiss und Sand":5,"Navy und Weiss":5,"Chambray und Chino":4,"Hellblau und Beige":4,"Kontrast":4};
 O.forEach(o=>o.t=TM[o.n]||3);
 
 const INS=[
@@ -881,7 +882,7 @@ const allOuts=()=>O.map((o,i)=>[o,"o:"+i]).concat(savedList().map(o=>[o,"e:"+o.i
 const fitsT=(o,t)=>{const [a,b]=rng(o.ids);return o.t===t||(a<=t&&t<=b)};
 const usable=o=>o.ids.every(k=>owned(k)&&status(k)!=="out");
 const rate=o=>DB.rate[o.n]||0;
-const FORMAL=["p2","p8","n18","n33","h5","n6"],CASUAL=["p1","p3","p5","p6","p7","s1","o7","t1","t2","n62","n63","n64","n65","n66","n67","n68","n69","n70","n72","n74"];
+const FORMAL=["p2","n18","n33","h5","n6"],CASUAL=["p1","p3","p5","p6","p7","s1","o7","t1","t2","n62","n63","n64","n65","n66","n67","n68","n69","n70","n72","n74"];
 function seedR(str){let h=2166136261;for(const ch of str)h=Math.imul(h^ch.charCodeAt(0),16777619);return ((h>>>0)%1000)/1000}
 function suggest(t,n=3){
   const pool=allOuts().filter(([o])=>usable(o)&&rate(o)>=0&&fitsT(o,t));
@@ -937,7 +938,7 @@ const WISH=()=>{
   const ks=(st.wc==="alle"?all:all.filter(k=>I[k].c===st.wc)).sort((a,b)=>plusN(b)-plusN(a)||TR[a][0]-TR[b][0]);
   const bought=Object.keys(NEW).filter(k=>status(k)==="bought"&&(st.wc==="alle"||I[k].c===st.wc));
   const tile=k=>`<button class="tile" data-item="${k}">${ph(k)}<p class="n">${esc(I[k].n)}</p><p class="s">${rngL(TR[k])}</p>${plusN(k)?`<p class="plus">+${plusN(k)} Look${plusN(k)===1?"":"s"}</p>`:""}</button>`;
-  const SHOP=[[["n82"],"Langer Wollmantel dunkelgrau","Über alles, auch Lockeres"],[["n83"],"Kurzer Wollmantel camel","Zu weiten Hosen und Jeans"],[["n84"],"Quarter-Zip navy","Statt immer Rundhals"],[["n45"],"Strickpolo langarm","Neue Form im Strick"],[["n80"],"Weite Hose grau","Zu all deinen Pullis"],[["n60"],"Weite Jeans dunkel","Für jeden Tag"],[["n64","n65","n66"],"3 T-Shirts: Ecru, Grau, Navy","Statt Weiss und Schwarz"],[["n81"],"Karierte Jacke","Über weissem Shirt"],[["n3"],"Weisse Leder-Sneaker","Statt der Adidas"],[["n2"],"Braune Wildleder-Loafers","Zu Leinen, Chino, Jeans"]];
+  const SHOP=[[["n82"],"Langer Wollmantel dunkelgrau","Über alles, auch Lockeres"],[["n83"],"Kurzer Wollmantel camel","Zu weiten Hosen und Jeans"],[["n84"],"Quarter-Zip navy","Statt immer Rundhals"],[["n45"],"Strickpolo langarm","Neue Form im Strick"],[["n80"],"Weite Hose grau","Zu all deinen Pullis"],[["n60"],"Weite Jeans dunkel","Für jeden Tag"],[["n64","n65","n66"],"3 T-Shirts: Ecru, Grau, Navy","Statt Weiss und Schwarz"],[["n81"],"Karierte Jacke","Über weissem Shirt"],[["n3"],"Weisse Leder-Sneaker","Ruhige Alternative zu den Adidas"],[["n2"],"Braune Wildleder-Loafers","Zu Leinen, Chino, Jeans"]];
   const sl=SHOP.filter(([ks])=>ks.some(k=>status(k)==="wish"));
   const gaps=st.wc==="alle"&&sl.length?`<div class="gp"><b>Einkaufsliste</b>${sl.map(([ks,l,d],i)=>`<button data-item="${ks.find(k=>status(k)==="wish")}"><div class="gpi">${ks.filter(k=>status(k)==="wish").map(k=>ph(k)).join("")}</div><div class="gpt"><span>${i+1}. ${l}</span><em>${d}</em></div><i>›</i></button>`).join("")}</div>`:"";
   const top=all.slice().sort((a,b)=>plusN(b)-plusN(a))[0];
@@ -1153,6 +1154,6 @@ html.dark .hb em{color:#9cc08f}
 .gpt{flex:1;min-width:0;display:flex;flex-direction:column}
 .gp span{font-size:14.5px;font-weight:600}.gp em{font-style:normal;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gp i{font-style:normal;color:var(--muted);font-size:18px}
 </style>
-<script>(function(){var V="1798057830";if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}function chk(){fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(t){t=t.trim();if(t&&t!==V)location.reload()}).catch(function(){})}document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,60000)})()</script>
+<script>(function(){var V="1798059305";if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}function chk(){fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(t){t=t.trim();if(t&&t!==V)location.reload()}).catch(function(){})}document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,60000)})()</script>
 </body>
 </html>
