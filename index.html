@@ -634,6 +634,9 @@ const NEW={
  n74:{n:"Retro-Sneaker Wildleder braun",c:"schuhe",col:"#7a5a40",f:{k:"suede",sole:"#e6dccb"},q:"wildleder sneaker herren braun retro",why:"Locker, aber nicht sportlich"},
  n80:{n:"Weite Hose grau",c:"hosen",col:"#55585c",f:{k:"trouser",wide:1},q:"wide leg hose herren grau",why:"Zu all deinen Pullis, statt immer Jeans"},
  n81:{n:"Karierte Jacke blau-ecru",c:"jacken",col:"#c9d2de",f:{k:"os",pk:"chest",L:188,p:{t:"ck",c:"#5e7698"}},q:"karierte hemdjacke herren blau",why:"Kurz und kastig, über weissem Shirt"},
+ n82:{n:"Langer Wollmantel dunkelgrau, locker",c:"jacken",col:"#4a4b4e",f:{k:"coat",L:240},q:"wollmantel herren dunkelgrau oversized lang",why:"Passt über alles, auch über Lockeres"},
+ n83:{n:"Kurzer Wollmantel camel",c:"jacken",col:"#b08a5e",f:{k:"coat",L:204},q:"kurzer wollmantel herren camel",why:"Hüftlang, perfekt zu weiten Hosen"},
+ n84:{n:"Quarter-Zip navy",c:"strick",col:"#27304a",f:{k:"half"},q:"quarter zip strick herren navy",why:"Andere Form als Rundhals"},
  n49:{n:"Sonnenbrille Schildpatt",c:"acc",col:"#6b4423",f:{k:"glasses"},q:"sonnenbrille herren schildpatt",why:"Das eine Sommer-Detail"}
 };
 
@@ -645,7 +648,7 @@ t1:[1,5],t2:[1,4],t3:[2,4],t4:[2,3],
 p1:[1,3],p2:[1,4],p3:[2,4],p4:[4,5],p5:[4,5],p6:[3,5],p7:[3,5],p8:[1,4],j1:[2,4],j2:[2,4],j3:[1,4],s1:[4,5],
 z1:[1,3],z2:[1,3],z3:[2,4],z4:[2,4],z5:[3,5],z6:[3,5],
 n1:[1,2],n35:[1,2],n9:[2,3],n21:[2,5],n2:[3,5],n3:[2,5],n4:[2,3],n10:[1,2],n19:[1,2],n20:[1,2],n5:[2,4],n16:[1,3],n23:[1,2],n18:[1,2],n11:[3,3],n12:[3,3],n22:[2,5],n24:[3,5],n6:[1,5],n13:[4,4],n26:[4,4],n14:[4,5],n15:[4,5],n31:[1,2],n32:[3,3],n33:[3,4],
-n40:[4,5],n41:[4,5],n55:[4,5],n50:[3,4],n45:[3,3],n54:[2,3],n42:[4,5],n48:[4,5],n53:[1,3],n43:[3,4],n44:[3,4],n56:[3,3],n52:[2,3],n46:[4,5],n47:[4,5],n49:[3,5],n60:[1,4],n61:[3,4],n62:[1,3],n63:[2,4],n64:[2,5],n65:[2,5],n66:[2,4],n67:[2,4],n68:[2,3],n69:[1,3],n70:[4,5],n72:[3,4],n74:[2,4],n80:[1,4],n81:[3,4]};
+n40:[4,5],n41:[4,5],n55:[4,5],n50:[3,4],n45:[3,3],n54:[2,3],n42:[4,5],n48:[4,5],n53:[1,3],n43:[3,4],n44:[3,4],n56:[3,3],n52:[2,3],n46:[4,5],n47:[4,5],n49:[3,5],n60:[1,4],n61:[3,4],n62:[1,3],n63:[2,4],n64:[2,5],n65:[2,5],n66:[2,4],n67:[2,4],n68:[2,3],n69:[1,3],n70:[4,5],n72:[3,4],n74:[2,4],n80:[1,4],n81:[3,4],n82:[1,2],n83:[2,3],n84:[2,3]};
 const TB=[null,null,0,10,18,25],TU=[null,0,10,18,25,null];
 const rng=ids=>ids.reduce(([a,b],k)=>{const r=TR[k]||[1,5];return[Math.max(a,r[0]),Math.min(b,r[1])]},[1,5]);
 const rngL=([a,b])=>a>b?"":a===1&&b===5?"Ganzjährig":a===1?"bis "+TU[b]+"°":b===5?"ab "+TB[a]+"°":TB[a]+"–"+TU[b]+"°";
@@ -660,6 +663,8 @@ O.forEach(o=>o.t=TM[o.n]||3);
 
 const INS=[
  ["winter","Winter","Dez bis Feb",[
+  {n:"Grauer Mantel locker",s:{o:"n82",t:"k11",u:"t1",b:"p3",f:"n3"},t:2,why:"Mantel über Pulli und lockerer schwarzer Hose."},
+  {n:"Car Coat",s:{o:"n83",t:"n84",b:"n60",f:"n3"},t:2,why:"Camel über Navy, dunkle weite Jeans."},
   {n:"Oliv und weit",s:{t:"k11",u:"t1",b:"n80",f:"n3"},t:2,why:"Wollpulli zu weiter grauer Hose, weisse Sneaker."},
   {n:"Mantel über Sweat",s:{o:"n1",t:"n69",b:"n62",f:"n74"},t:2,why:"Alles locker, der Mantel macht es erwachsen."},
   {n:"Denim weit",s:{t:"k11",u:"n64",b:"n60",f:"z1"},t:2,why:"Oliv-Wolle zu dunkler weiter Jeans."},
@@ -695,6 +700,7 @@ const INS=[
   {n:"Weisses Leinen",s:{t:"n15",b:"p5",f:"n2",a:"n6"},t:5,tuck:1,why:"Weiss auf Weiss, brauner Gürtel."},
   {n:"Creme und Navy",s:{t:"n13",b:"n14",f:"n3"},t:4,why:"Polo zu Shorts, weisse Ledersneaker."}]],
  ["herbst","Herbst","Sep bis Nov",[
+  {n:"Quarter-Zip und Grau",s:{t:"n84",u:"t1",b:"n80",f:"n3"},t:3,why:"Navy Quarter-Zip zu weiter grauer Hose."},
   {n:"Navy und Grau weit",s:{o:"o7",t:"n66",b:"n80",f:"n2"},t:3,why:"Tokyo-Overshirt, Navy Shirt, weite graue Hose."},
   {n:"Henley und Cord",s:{t:"n68",b:"n53",f:"z1"},t:3,why:"Waffelstruktur zu brauner Cordhose."},
   {n:"Camel und weite Jeans",s:{o:"o4",t:"n65",b:"n60",f:"n74"},t:3,why:"Camel über Grau, dunkle weite Jeans."},
@@ -931,7 +937,7 @@ const WISH=()=>{
   const ks=(st.wc==="alle"?all:all.filter(k=>I[k].c===st.wc)).sort((a,b)=>plusN(b)-plusN(a)||TR[a][0]-TR[b][0]);
   const bought=Object.keys(NEW).filter(k=>status(k)==="bought"&&(st.wc==="alle"||I[k].c===st.wc));
   const tile=k=>`<button class="tile" data-item="${k}">${ph(k)}<p class="n">${esc(I[k].n)}</p><p class="s">${rngL(TR[k])}</p>${plusN(k)?`<p class="plus">+${plusN(k)} Look${plusN(k)===1?"":"s"}</p>`:""}</button>`;
-  const SHOP=[[["n80"],"Weite Hose grau","Zu all deinen Pullis"],[["n64","n65","n66"],"3 T-Shirts: Ecru, Grau, Navy","Statt Schwarz"],[["n81"],"Karierte Jacke","Über weissem Shirt"],[["n2"],"Braune Wildleder-Loafers","Zu Leinen, Chino, Jeans"],[["n3"],"Weisse Leder-Sneaker","Statt der schwarzen"]];
+  const SHOP=[[["n82"],"Langer Wollmantel dunkelgrau","Über alles, auch Lockeres"],[["n83"],"Kurzer Wollmantel camel","Zu weiten Hosen und Jeans"],[["n84"],"Quarter-Zip navy","Statt immer Rundhals"],[["n45"],"Strickpolo langarm","Neue Form im Strick"],[["n80"],"Weite Hose grau","Zu all deinen Pullis"],[["n60"],"Weite Jeans dunkel","Für jeden Tag"],[["n64","n65","n66"],"3 T-Shirts: Ecru, Grau, Navy","Statt Weiss und Schwarz"],[["n81"],"Karierte Jacke","Über weissem Shirt"],[["n3"],"Weisse Leder-Sneaker","Statt der Adidas"],[["n2"],"Braune Wildleder-Loafers","Zu Leinen, Chino, Jeans"]];
   const sl=SHOP.filter(([ks])=>ks.some(k=>status(k)==="wish"));
   const gaps=st.wc==="alle"&&sl.length?`<div class="gp"><b>Einkaufsliste</b>${sl.map(([ks,l,d],i)=>`<button data-item="${ks.find(k=>status(k)==="wish")}"><div class="gpi">${ks.filter(k=>status(k)==="wish").map(k=>ph(k)).join("")}</div><div class="gpt"><span>${i+1}. ${l}</span><em>${d}</em></div><i>›</i></button>`).join("")}</div>`:"";
   const top=all.slice().sort((a,b)=>plusN(b)-plusN(a))[0];
@@ -1147,6 +1153,6 @@ html.dark .hb em{color:#9cc08f}
 .gpt{flex:1;min-width:0;display:flex;flex-direction:column}
 .gp span{font-size:14.5px;font-weight:600}.gp em{font-style:normal;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gp i{font-style:normal;color:var(--muted);font-size:18px}
 </style>
-<script>(function(){var V="1798057666";if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}function chk(){fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(t){t=t.trim();if(t&&t!==V)location.reload()}).catch(function(){})}document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,60000)})()</script>
+<script>(function(){var V="1798057830";if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}function chk(){fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(t){t=t.trim();if(t&&t!==V)location.reload()}).catch(function(){})}document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,60000)})()</script>
 </body>
 </html>
