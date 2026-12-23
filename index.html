@@ -258,6 +258,9 @@ const O=[
  {n:"Zopfstrick",s:{t:"k2",u:"t1",b:"j1",f:"z3"},tags:["Übergang","Freizeit"],why:"Cardigan zu, weisses T-Shirt im Ausschnitt, helle Jeans."},
  {n:"Cognac Akzent",s:{t:"k4",b:"j3",f:"z1"},tags:["Übergang","Freizeit"],why:"Eine warme Farbe, alles andere ruhig."},
  {n:"Khaki und Denim",s:{o:"o5",t:"t3",b:"j3",f:"z3"},tags:["Übergang","Freizeit"],why:"Leichtes Khaki über weissem Longsleeve."},
+ {n:"Tokyo und Schwarz",s:{o:"o7",t:"t1",b:"p3",f:"z3"},tags:["Übergang","Freizeit"],why:"Overshirt offen, lockere schwarze Hose."},
+ {n:"Oliv und Denim",s:{t:"k11",u:"t1",b:"j3",f:"z2"},tags:["Winter","Freizeit"],why:"Wollpulli zu Jeans, T-Shirt darunter."},
+ {n:"Leinen und Leinen",s:{t:"h2",b:"p5",f:"z6"},tags:["Sommer","Freizeit"],why:"Hellblaues Leinenhemd offen zu weissem Leinen."},
  {n:"Riviera",s:{t:"h3",b:"p5",f:"z6"},tags:["Sommer","Freizeit"],why:"Blau-weiss gestreift zu weissem Leinen."},
  {n:"Navy Leinen",s:{t:"h7",b:"p6",f:"z6"},tags:["Sommer","Freizeit"],why:"Dunkles Leinen zu Beige. Ärmel locker krempeln."},
  {n:"Sand und Shorts",s:{t:"h1",b:"s1",f:"z6"},tags:["Sommer","Freizeit"],why:"Ton in Ton Sand, Leinenhemd locker zu Shorts."},
@@ -285,7 +288,7 @@ function pat(id,p,c){
   if(p.t==="hs") return `<pattern id="${id}" width="10" height="${p.w}" patternUnits="userSpaceOnUse"><rect width="10" height="${p.w}" fill="${c}"/><rect width="10" height="${p.s}" fill="${p.c}"/></pattern>`;
   if(p.t==="ck") return `<pattern id="${id}" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="${c}"/><rect width="4.5" height="9" fill="${p.c}" opacity=".5"/><rect width="9" height="4.5" fill="${p.c}" opacity=".5"/></pattern>`;
   if(p.t==="rib") return `<pattern id="${id}" width="5" height="10" patternUnits="userSpaceOnUse"><rect width="5" height="10" fill="${c}"/><rect width="1.4" height="10" fill="${d}"/></pattern>`;
-  if(p.t==="mar") return `<pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="${c}"/><circle cx="1.5" cy="1.5" r="1.2" fill="${p.c}"/><circle cx="4.5" cy="4.3" r="1" fill="${shade(c,28)}"/></pattern>`;
+  if(p.t==="mar") return `<pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="${c}"/><circle cx="1.5" cy="1.5" r="1.1" fill="${p.c||shade(c,-16)}" opacity=".7"/><circle cx="4.5" cy="4.3" r=".9" fill="${shade(c,22)}" opacity=".7"/></pattern>`;
   return "";
 }
 const SH=d=>`<path d="${d}" fill="url(#gH)"/><path d="${d}" fill="url(#gV)"/>`;
@@ -328,7 +331,8 @@ function top(it){
     if(f.bd) s+=`<circle cx="80" cy="50" r="1.6" fill="#fff" stroke="${ds}" stroke-width=".6"/><circle cx="120" cy="50" r="1.6" fill="#fff" stroke="${ds}" stroke-width=".6"/>`;
   }
   if(tee) s+=`<path d="M84,34 Q100,49 116,34" fill="none" stroke="${ds}" stroke-width="${f.kt?6:3.5}"/>`;
-  if(f.kt) s+=two("M34,58 L42,98 L62,90",`fill="none" stroke="${ds}" stroke-width="4" opacity=".5"`)+`<path d="M55.4,${L-8} L144.6,${L-8}" stroke="${ds}" stroke-width="5" opacity=".4"/>`;
+  if(f.henley) s+=`<path d="M96,44 L104,44 L104,82 L96,82Z" fill="${shade(c,-8)}" stroke="${ds}" stroke-width="1"/>`+[52,62,72].map(y=>`<circle cx="100" cy="${y}" r="2" fill="${shade(c,-45)}"/>`).join("");
+  if(f.kt&&!f.ls) s+=two("M34,58 L42,98 L62,90",`fill="none" stroke="${ds}" stroke-width="4" opacity=".5"`)+`<path d="M55.4,${L-8} L144.6,${L-8}" stroke="${ds}" stroke-width="5" opacity=".4"/>`;
   if(f.k==="crew") s+=`<path d="M84,34 Q100,51 116,34" fill="none" stroke="${ds}" stroke-width="6" stroke-linecap="round"/>`;
   if(f.k==="turtle") s+=`<rect x="82" y="8" width="36" height="32" rx="8" fill="${shade(c,lum(c)<70?14:-8)}" ${ST}/><path d="M83,22 Q100,26 117,22" fill="none" stroke="${ds}" stroke-width="1.2" opacity=".7"/>`;
   if(f.k==="half"){
@@ -578,7 +582,7 @@ const NEW={
  n35:{n:"Wollmantel schwarz, oversized",c:"jacken",col:"#1c1c1e",f:{k:"coat",L:240},q:"wollmantel herren schwarz oversized",why:"Ruhig, lang, zeitlos",st:1},
  n9:{n:"Wildleder-Chelsea braun",c:"schuhe",col:"#6e4c33",f:{k:"chelsea",sole:"#2c2119"},q:"chelsea boots wildleder herren braun",why:"Edler als Sneaker, warm"},
  n21:{n:"Leder-Loafers schwarz",c:"schuhe",col:"#18181a",f:{k:"loafer",sole:"#111"},q:"leder loafer herren schwarz",why:"Zu Wollhose und Rollkragen"},
- n2:{n:"Wildleder-Loafers braun",c:"schuhe",col:"#5a3e2b",f:{k:"loafer",sole:"#3a2a20"},q:"wildleder loafer herren braun",why:"Zu Chino und Leinen"},
+ n2:{n:"Wildleder-Loafers braun",c:"schuhe",col:"#5a3e2b",f:{k:"loafer",sole:"#3a2a20"},q:"wildleder loafer herren braun",why:"Zu Jeans, Chino und Leinen, ohne Socken"},
  n3:{n:"Weisse Ledersneaker",c:"schuhe",col:"#f7f6f2",f:{k:"minimal",sole:"#f2f1ec",lace:"#e9e8e3"},q:"weisse leder sneaker herren minimalistisch",why:"Clean statt sportlich"},
  n4:{n:"Daunenweste navy, dünn",c:"jacken",col:"#1f2640",f:{k:"puffer",vest:1,L:190},q:"daunenweste herren navy leicht",why:"Schicht für kalte Tage"},
  n10:{n:"Kaschmirschal camel",c:"acc",col:"#b28b63",f:{k:"scarf"},q:"kaschmir schal herren camel",why:"Wärme ohne dicke Jacke"},
@@ -615,6 +619,19 @@ const NEW={
  n52:{n:"Wachsjacke oliv",c:"jacken",col:"#4a4c38",f:{k:"os",pk:"low",cc:"#5a3f2c"},q:"wachsjacke herren oliv",why:"Old Money auf dem Land"},
  n46:{n:"Fisherman-Sandalen braun",c:"schuhe",col:"#7a5236",f:{k:"sandal",sole:"#3a2a20"},q:"fisherman sandalen herren leder braun",why:"Statt Sneaker im Hochsommer"},
  n47:{n:"Wildleder-Espadrilles navy",c:"schuhe",col:"#2a3350",f:{k:"espa",sole:"#d2bb8f"},q:"espadrilles herren wildleder navy",why:"Sommerschuh ohne Socken"},
+ n60:{n:"Weite Jeans dunkelblau",c:"jeans",col:"#2c3a55",f:{k:"jeans",wide:1},q:"relaxed fit jeans herren dunkelblau weit",why:"Locker, aber dunkel und ruhig"},
+ n61:{n:"Weite Jeans ecru",c:"jeans",col:"#e6dfcd",f:{k:"jeans",wide:1},q:"relaxed fit jeans herren ecru",why:"Hell und locker für Frühling"},
+ n62:{n:"Weite Kordelzughose grau meliert",c:"hosen",col:"#76777a",f:{k:"draw",wide:1,p:{t:"mar"}},q:"relaxed hose kordelzug herren grau meliert",why:"So bequem wie deine schwarze, aber Grau"},
+ n63:{n:"Lockere Chino braun",c:"hosen",col:"#6b5440",f:{k:"trouser",wide:1},q:"relaxed chino herren braun",why:"Chino ohne Bügelfalte, für jeden Tag"},
+ n64:{n:"Boxy T-Shirt ecru",c:"tshirts",col:"#ece4d3",f:{k:"tee"},q:"boxy t-shirt herren ecru heavyweight",why:"Weicher als Weiss, schwerer Stoff"},
+ n65:{n:"T-Shirt grau meliert",c:"tshirts",col:"#a3a4a6",f:{k:"tee",p:{t:"mar"}},q:"t-shirt herren grau meliert heavyweight",why:"Ruhige Alternative zu Schwarz"},
+ n66:{n:"T-Shirt navy, gewaschen",c:"tshirts",col:"#2f3b57",f:{k:"tee"},q:"t-shirt herren navy garment dyed",why:"Farbe ohne laut zu sein"},
+ n67:{n:"Gestreiftes Longsleeve navy",c:"tshirts",col:"#ece6d8",f:{k:"tee",ls:1,p:{t:"hs",w:10,s:4,c:"#2d3753"}},q:"gestreiftes longsleeve herren navy ecru",why:"Bringt Muster ohne Hemd"},
+ n68:{n:"Waffel-Henley ecru",c:"tshirts",col:"#e3dac6",f:{k:"tee",ls:1,henley:1,kt:1},q:"waffel henley herren ecru langarm",why:"Struktur statt Basic-Shirt"},
+ n69:{n:"Sweatshirt grau meliert",c:"tshirts",col:"#9a9b9d",f:{k:"tee",ls:1,kt:1,p:{t:"mar"}},q:"sweatshirt herren grau meliert heavyweight",why:"Locker unter dem Mantel"},
+ n70:{n:"Piqué-Polo navy",c:"tshirts",col:"#283350",f:{k:"polo",short:1},q:"pique polo herren navy",why:"Kragen, aber entspannt"},
+ n72:{n:"Chore Jacket ecru",c:"jacken",col:"#d9cdb2",f:{k:"os",pk:"low"},q:"chore jacket herren ecru canvas",why:"Lockere Arbeitsjacke für Frühling"},
+ n74:{n:"Retro-Sneaker Wildleder braun",c:"schuhe",col:"#7a5a40",f:{k:"suede",sole:"#e6dccb"},q:"wildleder sneaker herren braun retro",why:"Locker, aber nicht sportlich"},
  n49:{n:"Sonnenbrille Schildpatt",c:"acc",col:"#6b4423",f:{k:"glasses"},q:"sonnenbrille herren schildpatt",why:"Das eine Sommer-Detail"}
 };
 
@@ -626,7 +643,7 @@ t1:[1,5],t2:[1,4],t3:[2,4],t4:[2,3],
 p1:[1,3],p2:[1,4],p3:[2,4],p4:[4,5],p5:[4,5],p6:[3,5],p7:[3,5],p8:[1,4],j1:[2,4],j2:[2,4],j3:[1,4],s1:[4,5],
 z1:[1,3],z2:[1,3],z3:[2,4],z4:[2,4],z5:[3,5],z6:[3,5],
 n1:[1,2],n35:[1,2],n9:[2,3],n21:[2,5],n2:[3,5],n3:[2,5],n4:[2,3],n10:[1,2],n19:[1,2],n20:[1,2],n5:[2,4],n16:[1,3],n23:[1,2],n18:[1,2],n11:[3,3],n12:[3,3],n22:[2,5],n24:[3,5],n6:[1,5],n13:[4,4],n26:[4,4],n14:[4,5],n15:[4,5],n31:[1,2],n32:[3,3],n33:[3,4],
-n40:[4,5],n41:[4,5],n55:[4,5],n50:[3,4],n45:[3,3],n54:[2,3],n42:[4,5],n48:[4,5],n53:[1,3],n43:[3,4],n44:[3,4],n56:[3,3],n52:[2,3],n46:[4,5],n47:[4,5],n49:[3,5]};
+n40:[4,5],n41:[4,5],n55:[4,5],n50:[3,4],n45:[3,3],n54:[2,3],n42:[4,5],n48:[4,5],n53:[1,3],n43:[3,4],n44:[3,4],n56:[3,3],n52:[2,3],n46:[4,5],n47:[4,5],n49:[3,5],n60:[1,4],n61:[3,4],n62:[1,3],n63:[2,4],n64:[2,5],n65:[2,5],n66:[2,4],n67:[2,4],n68:[2,3],n69:[1,3],n70:[4,5],n72:[3,4],n74:[2,4]};
 const TB=[null,null,0,10,18,25],TU=[null,0,10,18,25,null];
 const rng=ids=>ids.reduce(([a,b],k)=>{const r=TR[k]||[1,5];return[Math.max(a,r[0]),Math.min(b,r[1])]},[1,5]);
 const rngL=([a,b])=>a>b?"":a===1&&b===5?"Ganzjährig":a===1?"bis "+TU[b]+"°":b===5?"ab "+TB[a]+"°":TB[a]+"–"+TU[b]+"°";
@@ -636,11 +653,13 @@ const ART={};Object.keys(I).forEach(k=>ART[k]=art(k));
 
 /* Temperatur: 1 unter 0, 2 0-10, 3 10-18, 4 über 18 */
 const TEMP=[["1","< 0°"],["2","0–10°"],["3","10–18°"],["4","18–25°"],["5","> 25°"]];
-const TM={"Camel und Schwarz":2,"Grau in Grau":2,"Troyer und Schwarz":2,"Navy klassisch":2,"Wochenende Grobstrick":2,"Anthrazit entspannt":2,"Kalter Tag":1,"Navy und Beige":3,"Grau und Schwarz":3,"Camel und Denim":3,"Strickpolo":3,"Zopfstrick":3,"Cognac Akzent":3,"Khaki und Denim":3,"Riviera":5,"Navy Leinen":4,"Sand und Shorts":5,"Button-down":4,"Chambray und Sand":5,"Weiss und Sand":5,"Navy und Weiss":5,"Chambray und Chino":4,"Hellblau und Beige":4,"Kontrast":4};
+const TM={"Tokyo und Schwarz":3,"Oliv und Denim":2,"Leinen und Leinen":4,"Camel und Schwarz":2,"Grau in Grau":2,"Troyer und Schwarz":2,"Navy klassisch":2,"Wochenende Grobstrick":2,"Anthrazit entspannt":2,"Kalter Tag":1,"Navy und Beige":3,"Grau und Schwarz":3,"Camel und Denim":3,"Strickpolo":3,"Zopfstrick":3,"Cognac Akzent":3,"Khaki und Denim":3,"Riviera":5,"Navy Leinen":4,"Sand und Shorts":5,"Button-down":4,"Chambray und Sand":5,"Weiss und Sand":5,"Navy und Weiss":5,"Chambray und Chino":4,"Hellblau und Beige":4,"Kontrast":4};
 O.forEach(o=>o.t=TM[o.n]||3);
 
 const INS=[
  ["winter","Winter","Dez bis Feb",[
+  {n:"Mantel über Sweat",s:{o:"n1",t:"n69",b:"n62",f:"n74"},t:2,why:"Alles locker, der Mantel macht es erwachsen."},
+  {n:"Denim weit",s:{t:"k11",u:"n64",b:"n60",f:"z1"},t:2,why:"Oliv-Wolle zu dunkler weiter Jeans."},
   {n:"All Black",s:{o:"n35",t:"k9",b:"n18",f:"n21",a:"n19"},t:2,why:"Schwarzer Mantel, Rollkragen, weite Wollhose."},
   {n:"Braun und Grau",s:{o:"n1",t:"k10",b:"n18",f:"n9",a:"n10"},t:2,why:"Warme Töne über Grau, Schal dazu."},
   {n:"Mantel und Jogger",s:{o:"n35",t:"n23",b:"p1",f:"n3"},t:2,why:"Eleganter Mantel über bequemer Basis."},
@@ -648,6 +667,8 @@ const INS=[
   {n:"Minusgrade",s:{o:"o6",t:"k8",b:"p1",f:"z2",a:"n20"},t:1,why:"Daune nur bei Kälte, wasserfeste Sneaker, Beanie."},
   {n:"Weste und Rollkragen",s:{o:"n4",t:"n16",b:"j3",f:"n9"},t:3,why:"Dünne Weste über feinem Rollkragen."}]],
  ["fruehling","Frühling","Mär bis Mai",[
+  {n:"Chore Jacket",s:{o:"n72",t:"n66",b:"n61",f:"n74"},t:3,why:"Ecru, Navy, Braun. Alles locker."},
+  {n:"Streifen",s:{t:"n67",b:"n63",f:"n2"},t:3,why:"Gestreiftes Longsleeve zu brauner Chino."},
   {n:"Trench und Navy",s:{o:"n11",t:"k12",b:"p8",f:"n21"},t:3,why:"Beige, Navy, Grau."},
   {n:"Navy und Ecru",s:{o:"o7",t:"n22",b:"n24",f:"n2"},t:3,why:"Leichtes Overshirt, helle weite Hose."},
   {n:"Wildleder und Denim",s:{o:"n12",t:"t3",b:"j1",f:"n3"},t:3,why:"Braunes Wildleder über Weiss."},
@@ -658,6 +679,8 @@ const INS=[
   {n:"Seersucker",s:{t:"n55",b:"n24",f:"n3",a:"n6"},t:4,tuck:1,why:"Hellblau und Ecru, eingesteckt."},
   {n:"Oxford und Ecru",s:{t:"n5",b:"n24",f:"n2",a:"n6"},t:4,tuck:1,why:"Eingesteckt, brauner Gürtel."}]],
  ["sommer","Sommer","Jun bis Aug",[
+  {n:"Boxy und Leinen",s:{t:"n64",b:"p5",f:"n47"},t:5,why:"Ecru T-Shirt zu weissem Leinen."},
+  {n:"Polo locker",s:{t:"n70",b:"n63",f:"n3"},t:4,why:"Navy Polo, braune Chino, weisse Sneaker."},
   {n:"Schwarz und Taupe",s:{t:"n26",u:"t1",b:"p7",f:"n2"},t:4,why:"Schwarzes Hemd offen über Weiss."},
   {n:"Creme und Taupe",s:{t:"n13",b:"p7",f:"n2"},t:4,tuck:1,why:"Strickpolo eingesteckt, weite Hose."},
   {n:"Resort",s:{t:"n40",b:"n42",f:"n46",a:"n49"},t:5,why:"Kubakragen, Bundfalten-Shorts, Sandalen."},
@@ -667,6 +690,8 @@ const INS=[
   {n:"Weisses Leinen",s:{t:"n15",b:"p5",f:"n2",a:"n6"},t:5,tuck:1,why:"Weiss auf Weiss, brauner Gürtel."},
   {n:"Creme und Navy",s:{t:"n13",b:"n14",f:"n3"},t:4,why:"Polo zu Shorts, weisse Ledersneaker."}]],
  ["herbst","Herbst","Sep bis Nov",[
+  {n:"Henley und Cord",s:{t:"n68",b:"n53",f:"z1"},t:3,why:"Waffelstruktur zu brauner Cordhose."},
+  {n:"Camel und weite Jeans",s:{o:"o4",t:"n65",b:"n60",f:"n74"},t:3,why:"Camel über Grau, dunkle weite Jeans."},
   {n:"Wildleder und Grau",s:{o:"n12",t:"k8",b:"j3",f:"n9"},t:3,why:"Rollkragen unter Wildleder."},
   {n:"Camel und Navy",s:{o:"o4",t:"n16",b:"n18",f:"n9"},t:2,why:"Camel über Navy, weite Wollhose."},
   {n:"Grau geschichtet",s:{o:"o3",t:"n22",b:"p1",f:"n3"},t:3,why:"Grau in Grau, entspannt."},
@@ -844,12 +869,14 @@ const allOuts=()=>O.map((o,i)=>[o,"o:"+i]).concat(savedList().map(o=>[o,"e:"+o.i
 const fitsT=(o,t)=>{const [a,b]=rng(o.ids);return o.t===t||(a<=t&&t<=b)};
 const usable=o=>o.ids.every(k=>owned(k)&&status(k)!=="out");
 const rate=o=>DB.rate[o.n]||0;
+const FORMAL=["p2","p8","n18","n33","h5","n6"],CASUAL=["p1","p3","p5","p6","p7","s1","o7","t1","t2","n62","n63","n64","n65","n66","n67","n68","n69","n70","n72","n74"];
 function seedR(str){let h=2166136261;for(const ch of str)h=Math.imul(h^ch.charCodeAt(0),16777619);return ((h>>>0)%1000)/1000}
 function suggest(t,n=3){
   const pool=allOuts().filter(([o])=>usable(o)&&rate(o)>=0&&fitsT(o,t));
   const sc=([o])=>{const dw=daysSince(DB.wo[o.n]);const di=o.ids.map(k=>{const d=daysSince(DB.wi[k]);return d===null?21:Math.min(d,21)});
     if(wornToday(o))return 100;
-    return (o.t===t?2:0)+rate(o)*3+(dw===null?2:Math.min(dw,14)/7)+di.reduce((a,b)=>a+b,0)/di.length/10-(dw!==null&&dw<2?4:0)+seedR(today()+o.n)*1.6};
+    const cas=o.ids.reduce((a,k)=>a+(FORMAL.includes(k)?-1.2:CASUAL.includes(k)||I[k].c==='jeans'?.6:0),0);
+    return cas+(o.t===t?2:0)+rate(o)*3+(dw===null?2:Math.min(dw,14)/7)+di.reduce((a,b)=>a+b,0)/di.length/10-(dw!==null&&dw<2?4:0)+seedR(today()+o.n)*1.6};
   const sorted=pool.sort((a,b)=>sc(b)-sc(a)),out=[];
   for(const x of sorted){if(out.length>=n)break;if(out.some(([y])=>y.s.t===x[0].s.t||y.s.b===x[0].s.b&&y.s.o===x[0].s.o))continue;out.push(x)}
   for(const x of sorted){if(out.length>=n)break;if(!out.includes(x))out.push(x)}
@@ -898,10 +925,11 @@ const WISH=()=>{
   const ks=(st.wc==="alle"?all:all.filter(k=>I[k].c===st.wc)).sort((a,b)=>plusN(b)-plusN(a)||TR[a][0]-TR[b][0]);
   const bought=Object.keys(NEW).filter(k=>status(k)==="bought"&&(st.wc==="alle"||I[k].c===st.wc));
   const tile=k=>`<button class="tile" data-item="${k}">${ph(k)}<p class="n">${esc(I[k].n)}</p><p class="s">${rngL(TR[k])}</p>${plusN(k)?`<p class="plus">+${plusN(k)} Look${plusN(k)===1?"":"s"}</p>`:""}</button>`;
+  const gaps=st.wc==="alle"?`<div class="gp"><b>Was dir fehlt</b>${[["hosen","Lockere Hosen","Weite Jeans, Kordelzug, Chino"],["tshirts","Shirts mit Abwechslung","Ecru, Grau, Navy, Streifen, Henley"],["jacken","Lockere Jacken","Chore Jacket, Mantel über Lockerem"]].map(([c,l,d])=>`<button data-wc="${c}"><span>${l}</span><em>${d}</em><i>›</i></button>`).join("")}</div>`:"";
   const top=all.slice().sort((a,b)=>plusN(b)-plusN(a))[0];
   const hero=top&&st.wc==="alle"&&plusN(top)?`<div class="hero"><div class="hl">Top-Kauf</div><button class="hph" data-item="${top}">${ph(top)}</button><div class="hb"><b>${esc(I[top].n)}</b><span>${esc(I[top].why||"")}</span><em>Bringt dir ${plusN(top)} neue Looks</em>${I[top].q?`<a class="pbtn dark hz" href="${Z(I[top].q)}" target="_blank" rel="noopener">Auf Zalando ansehen</a>`:""}</div></div>`:"";
   const rest=hero?ks.filter(k=>k!==top):ks;
-  return hero+(rest.length?`<div class="grid" style="margin-top:12px">${rest.map(tile).join("")}</div>`:`<p class="hint">Hier ist nichts mehr offen.</p>`)+(bought.length?`<div class="sec">Gekauft</div><div class="grid">${bought.map(k=>`<button class="tile" data-item="${k}">${ph(k)}<p class="n">${esc(I[k].n)}</p></button>`).join("")}</div>`:"");
+  return gaps+hero+(rest.length?`<div class="grid" style="margin-top:12px">${rest.map(tile).join("")}</div>`:`<p class="hint">Hier ist nichts mehr offen.</p>`)+(bought.length?`<div class="sec">Gekauft</div><div class="grid">${bought.map(k=>`<button class="tile" data-item="${k}">${ph(k)}<p class="n">${esc(I[k].n)}</p></button>`).join("")}</div>`:"");
 };
 
 /* Studio */
@@ -1102,6 +1130,13 @@ html.dark .hb em{color:#9cc08f}
 </style>
 <style>html,body,button,a,.ph,svg{touch-action:manipulation}html,body{-webkit-text-size-adjust:100%}</style>
 <script>(function(){["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});document.addEventListener("touchmove",function(e){if(e.touches.length>1)e.preventDefault()},{passive:false})})()</script>
-<script>(function(){var V="1797858473";if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}function chk(){fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(t){t=t.trim();if(t&&t!==V)location.reload()}).catch(function(){})}document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,60000)})()</script>
+<style>
+.gp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px 4px;margin-top:12px}
+.gp b{font-size:13px;color:var(--muted);font-weight:600}
+.gp button{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:11px 0;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.gp b+button{border-top:0}
+.gp span{font-size:14.5px;font-weight:600;flex:none}.gp em{font-style:normal;font-size:12.5px;color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gp i{font-style:normal;color:var(--muted);font-size:18px}
+</style>
+<script>(function(){var V="1798056575";if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}function chk(){fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(t){t=t.trim();if(t&&t!==V)location.reload()}).catch(function(){})}document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,60000)})()</script>
 </body>
 </html>
