@@ -234,6 +234,7 @@ const I={
  j2:{n:"Verwaschene Jeans, graublau",c:"jeans",col:"#8c9fb5",mat:"Denim",sea:"Ganzjährig",f:{k:"jeans"}},
  j3:{n:"Mittelblaue Jeans",c:"jeans",col:"#4f6e98",mat:"Denim",sea:"Ganzjährig",f:{k:"jeans"}},
  z1:{n:"Schwarze Chelsea Boots",c:"schuhe",col:"#202022",mat:"Leder, Profilsohle",sea:"Herbst, Winter",f:{k:"chelsea",sole:"#1a1a1b"}},
+ z7:{n:"Schwarze Schnürstiefel",c:"schuhe",col:"#232325",mat:"Nubukleder, Profilsohle",sea:"Herbst, Winter",f:{k:"lace",sole:"#1a1a1b"}},
  z2:{n:"Schwarze Leder-Sneaker (Gore-Tex)",c:"schuhe",col:"#1e1e20",mat:"Glattleder, wasserdicht",sea:"Herbst, Winter, Regen",f:{k:"leather",sole:"#1a1a1b"},note:"Praktisch bei Regen, wirkt aber eher wie ein Bequemschuh. Für den Quiet-Luxury-Look ersetzen Loafers oder Ledersneaker ihn im Alltag."},
  z3:{n:"Schwarze Sneaker, Wildleder (Adidas)",c:"schuhe",col:"#232325",mat:"Wildleder, Mesh",sea:"Ganzjährig",f:{k:"suede",sole:"#26262a",chunky:1}},
  z4:{n:"Schwarze Sneaker, weisse Sohle (Adidas)",c:"schuhe",col:"#202022",mat:"Wildleder, Mesh",sea:"Ganzjährig",f:{k:"suede",sole:"#f3f2ee",band:"#f3f2ee",chunky:1},note:"Sportlicher Look mit dicker weisser Sohle. Kandidat zum Aussortieren."},
@@ -258,6 +259,8 @@ const O=[
  {n:"Zopfstrick",s:{t:"k2",u:"t1",b:"j1",f:"z3"},tags:["Übergang","Freizeit"],why:"Cardigan zu, weisses T-Shirt im Ausschnitt, helle Jeans."},
  {n:"Cognac Akzent",s:{t:"k4",b:"j3",f:"z1"},tags:["Übergang","Freizeit"],why:"Eine warme Farbe, alles andere ruhig."},
  {n:"Khaki und Denim",s:{o:"o5",t:"t3",b:"j3",f:"z3"},tags:["Übergang","Freizeit"],why:"Leichtes Khaki über weissem Longsleeve."},
+ {n:"Senf und Grau",s:{t:"k13",u:"t1",b:"p8",f:"z7"},tags:["Winter","Freizeit"],why:"Senfgelber Pulli, graue Hose, Schnürstiefel."},
+ {n:"Khaki und Grau",s:{o:"o5",t:"t1",b:"p8",f:"z3"},tags:["Übergang","Freizeit"],why:"Khaki-Jacke offen über Weiss, graue Hose."},
  {n:"Kobalt und Grau",s:{t:"k14",u:"t1",b:"p8",f:"z3"},tags:["Winter","Freizeit"],why:"Kobalt-Kaschmir, Shirt schaut unten raus, Sneaker."},
  {n:"Tokyo und Schwarz",s:{o:"o7",t:"t1",b:"p3",f:"z3"},tags:["Übergang","Freizeit"],why:"Overshirt offen, lockere schwarze Hose."},
  {n:"Oliv und Denim",s:{t:"k11",u:"t1",b:"j3",f:"z2"},tags:["Winter","Freizeit"],why:"Wollpulli zu Jeans, T-Shirt darunter."},
@@ -477,7 +480,7 @@ function pants(it){
 }
 function shoe(it){
   const f=it.f,c=it.col,sole=f.sole||"#1a1a1b",ds=det(c),dk=lum(c)<70;let g="";
-  const K=f.k,H=K==="chelsea",lo=K==="loafer";
+  const K=f.k,H=K==="chelsea"||K==="lace",lo=K==="loafer";
   const up=H?"M34,176 L34,70 Q36,62 46,62 L84,62 Q90,64 90,72 L92,126 Q128,134 158,146 Q182,156 185,170 L185,176Z"
     :lo?"M24,176 C24,160 30,150 44,148 L92,150 Q136,148 164,160 Q184,168 185,176Z"
     :K==="suede"?"M24,176 C21,144 30,116 48,112 L64,116 Q76,126 88,120 L130,132 Q164,140 179,156 Q188,166 186,176Z"
@@ -514,9 +517,12 @@ function shoe(it){
   }
   g+=`<path d="${up}" fill="${c}" ${ST}/><path d="${up}" fill="url(#gT)"/>`+(K==="suede"||H&&!dk?`<path d="${up}" fill="url(#sd)"/>`:"");
   if(H){
+    if(K==="lace"){let r="",e="";for(let i=0;i<6;i++){const y=74+i*12,x=86+i*4.5;r+=`M${x-6},${y} L${x+8},${y+8} M${x+8},${y} L${x-6},${y+8} `;e+=`<circle cx="${x-6}" cy="${y}" r="1.8" fill="#8a7a5a"/><circle cx="${x+8}" cy="${y}" r="1.8" fill="#8a7a5a"/>`;}
+      g+=`<path d="M78,66 L98,66 L118,144 L92,148Z" fill="${shade(c,-10)}" stroke="${ds}" stroke-width="1"/><path d="${r}" stroke="${shade(c,40)}" stroke-width="1.6"/>`+e+`<path d="M30,62 L100,62" stroke="${ds}" stroke-width="5" opacity=".6"/>`;}
+    else{
     g+=`<path d="M58,66 L80,66 L78,134 Q68,141 60,134Z" fill="${shade(c,-14)}" stroke="${ds}" stroke-width="1"/>`;
     let r="";for(let x=61;x<79;x+=3.5) r+=`M${x},68 L${x},132 `;g+=`<path d="${r}" stroke="${ds}" stroke-width=".8" opacity=".7"/>`;
-    g+=`<path d="M36,70 Q28,54 40,50 L46,62" fill="none" stroke="${ds}" stroke-width="2.6"/>`;
+    g+=`<path d="M36,70 Q28,54 40,50 L46,62" fill="none" stroke="${ds}" stroke-width="2.6"/>`;}
     g+=`<path d="M92,130 Q128,138 156,150" fill="none" stroke="${ds}" stroke-width="1" stroke-dasharray="3 2"/>`;
   }else if(lo){
     g+=`<path d="M98,151 Q134,148 160,161 Q128,170 100,166Z" fill="${shade(c,-12)}" stroke="${ds}" stroke-width="1.1"/>`;
@@ -647,7 +653,7 @@ k1:[2,3],k2:[2,3],k3:[2,3],k4:[2,3],k5:[2,3],k6:[3,3],k7:[1,2],k8:[1,3],k9:[1,3]
 h1:[3,5],h2:[3,5],h3:[4,5],h4:[4,5],h5:[2,4],h6:[2,3],h7:[3,5],h8:[4,5],
 t1:[1,5],t2:[1,4],t3:[2,4],t4:[2,3],
 p1:[1,3],p2:[1,4],p3:[2,4],p4:[4,5],p5:[4,5],p6:[3,5],p7:[3,5],p8:[1,4],j1:[2,4],j2:[2,4],j3:[1,4],s1:[4,5],
-z1:[1,3],z2:[1,3],z3:[2,4],z4:[2,4],z5:[3,5],z6:[3,5],
+z1:[1,3],z7:[1,3],z2:[1,3],z3:[2,4],z4:[2,4],z5:[3,5],z6:[3,5],
 n1:[1,2],n35:[1,2],n9:[2,3],n21:[2,5],n2:[3,5],n3:[2,5],n4:[2,3],n10:[1,2],n19:[1,2],n20:[1,2],n5:[2,4],n16:[1,3],n23:[1,2],n18:[1,2],n11:[3,3],n12:[3,3],n22:[2,5],n24:[3,5],n6:[1,5],n13:[4,4],n26:[4,4],n14:[4,5],n15:[4,5],n31:[1,2],n32:[3,3],n33:[3,4],
 n40:[4,5],n41:[4,5],n55:[4,5],n50:[3,4],n45:[3,3],n54:[2,3],n42:[4,5],n48:[4,5],n53:[1,3],n43:[3,4],n44:[3,4],n56:[3,3],n52:[2,3],n46:[4,5],n47:[4,5],n49:[3,5],n60:[1,4],n61:[3,4],n62:[1,3],n63:[2,4],n64:[2,5],n65:[2,5],n66:[2,4],n67:[2,4],n68:[2,3],n69:[1,3],n70:[4,5],n72:[3,4],n74:[2,4],n80:[1,4],n81:[3,4],n82:[1,2],n83:[2,3],n84:[2,3]};
 const TB=[null,null,0,10,18,25],TU=[null,0,10,18,25,null];
@@ -659,7 +665,7 @@ const ART={};Object.keys(I).forEach(k=>ART[k]=art(k));
 
 /* Temperatur: 1 unter 0, 2 0-10, 3 10-18, 4 über 18 */
 const TEMP=[["1","< 0°"],["2","0–10°"],["3","10–18°"],["4","18–25°"],["5","> 25°"]];
-const TM={"Kobalt und Grau":2,"Tokyo und Schwarz":3,"Oliv und Denim":2,"Leinen und Leinen":4,"Camel und Schwarz":2,"Grau in Grau":2,"Troyer und Schwarz":2,"Navy klassisch":2,"Wochenende Grobstrick":2,"Anthrazit entspannt":2,"Kalter Tag":1,"Navy und Beige":3,"Grau und Schwarz":3,"Camel und Denim":3,"Strickpolo":3,"Zopfstrick":3,"Cognac Akzent":3,"Khaki und Denim":3,"Riviera":5,"Navy Leinen":4,"Sand und Shorts":5,"Button-down":4,"Chambray und Sand":5,"Weiss und Sand":5,"Navy und Weiss":5,"Chambray und Chino":4,"Hellblau und Beige":4,"Kontrast":4};
+const TM={"Senf und Grau":2,"Khaki und Grau":3,"Kobalt und Grau":2,"Tokyo und Schwarz":3,"Oliv und Denim":2,"Leinen und Leinen":4,"Camel und Schwarz":2,"Grau in Grau":2,"Troyer und Schwarz":2,"Navy klassisch":2,"Wochenende Grobstrick":2,"Anthrazit entspannt":2,"Kalter Tag":1,"Navy und Beige":3,"Grau und Schwarz":3,"Camel und Denim":3,"Strickpolo":3,"Zopfstrick":3,"Cognac Akzent":3,"Khaki und Denim":3,"Riviera":5,"Navy Leinen":4,"Sand und Shorts":5,"Button-down":4,"Chambray und Sand":5,"Weiss und Sand":5,"Navy und Weiss":5,"Chambray und Chino":4,"Hellblau und Beige":4,"Kontrast":4};
 O.forEach(o=>o.t=TM[o.n]||3);
 
 const INS=[
@@ -828,7 +834,7 @@ function figure(o){
 function feet(F,hem){
   const f=F.f,c=F.col,so=f.sole||"#1a1a1b";let s="";
   [66,102].forEach(x=>{
-    if(f.k==="chelsea") s+=`<path d="M${x+3},${hem-12} L${x+27},${hem-12} L${x+29},${hem+6} Q${x+33},${hem+15} ${x+16},${hem+16} L${x},${hem+16} Q${x-2},${hem+8} ${x+2},${hem+2}Z" fill="${c}" ${ST}/><path d="M${x+7},${hem-12} L${x+9},${hem+3} L${x+4},${hem+3}Z" fill="${shade(c,lum(c)<70?24:-18)}"/><rect x="${x-1}" y="${hem+13}" width="32" height="5" rx="2" fill="${so}"/>`;
+    if(f.k==="chelsea"||f.k==="lace") s+=`<path d="M${x+3},${hem-12} L${x+27},${hem-12} L${x+29},${hem+6} Q${x+33},${hem+15} ${x+16},${hem+16} L${x},${hem+16} Q${x-2},${hem+8} ${x+2},${hem+2}Z" fill="${c}" ${ST}/><path d="M${x+7},${hem-12} L${x+9},${hem+3} L${x+4},${hem+3}Z" fill="${shade(c,lum(c)<70?24:-18)}"/><rect x="${x-1}" y="${hem+13}" width="32" height="5" rx="2" fill="${so}"/>`;
     else if(f.k==="sandal") s+=`<rect x="${x+4}" y="${hem-2}" width="22" height="8" fill="${SKIN}"/><path d="M${x},${hem+2} L${x+28},${hem+2} Q${x+34},${hem+10} ${x+28},${hem+14} L${x},${hem+14} Q${x-3},${hem+8} ${x},${hem+2}Z" fill="${c}" ${ST}/><path d="M${x+8},${hem+4} L${x+8},${hem+12} M${x+14},${hem+4} L${x+14},${hem+12} M${x+20},${hem+4} L${x+20},${hem+12}" stroke="${shade(c,-60)}" stroke-width="2.6"/><rect x="${x-1}" y="${hem+13}" width="32" height="4" rx="1.5" fill="${so}"/>`;
     else if(f.k==="espa") s+=`<rect x="${x+6}" y="${hem}" width="18" height="5" fill="${SKIN}"/><path d="M${x},${hem+4} L${x+28},${hem+4} Q${x+34},${hem+10} ${x+28},${hem+13} L${x},${hem+13} Q${x-3},${hem+8} ${x},${hem+4}Z" fill="${c}" ${ST}/><rect x="${x-1}" y="${hem+12}" width="32" height="6" rx="1" fill="${so}"/><path d="M${x+2},${hem+13} L${x+4},${hem+17} M${x+9},${hem+13} L${x+11},${hem+17} M${x+16},${hem+13} L${x+18},${hem+17} M${x+23},${hem+13} L${x+25},${hem+17}" stroke="${shade(so,-35)}" stroke-width="1"/>`;
     else if(f.k==="loafer") s+=`<rect x="${x+6}" y="${hem}" width="18" height="5" fill="${SKIN}"/><path d="M${x},${hem+4} L${x+28},${hem+4} Q${x+34},${hem+11} ${x+28},${hem+16} L${x},${hem+16} Q${x-3},${hem+10} ${x},${hem+4}Z" fill="${c}" ${ST}/><path d="M${x+8},${hem+6} L${x+22},${hem+6} L${x+22},${hem+11} L${x+8},${hem+11}Z" fill="${shade(c,lum(c)<40?22:-16)}"/><path d="M${x+13},${hem+8.5} L${x+15},${hem+7} L${x+17},${hem+8.5} L${x+15},${hem+10}Z" fill="${lum(c)<40?"#000":shade(c,-55)}"/>${lum(c)<40?`<path d="M${x+24},${hem+8} Q${x+29},${hem+9} ${x+30},${hem+12}" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" fill="none"/>`:""}<path d="M${x+2},${hem+6} Q${x+14},${hem+3} ${x+28},${hem+6}" fill="none" stroke="${shade(c,lum(c)<40?45:-20)}" stroke-width="1"/><rect x="${x-1}" y="${hem+15}" width="31" height="3" rx="1.5" fill="${so}"/>`;
@@ -1154,6 +1160,6 @@ html.dark .hb em{color:#9cc08f}
 .gpt{flex:1;min-width:0;display:flex;flex-direction:column}
 .gp span{font-size:14.5px;font-weight:600}.gp em{font-style:normal;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gp i{font-style:normal;color:var(--muted);font-size:18px}
 </style>
-<script>(function(){var V="1798059305";if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}function chk(){fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(t){t=t.trim();if(t&&t!==V)location.reload()}).catch(function(){})}document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,60000)})()</script>
+<script>(function(){var V="1798060184";if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}function chk(){fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(t){t=t.trim();if(t&&t!==V)location.reload()}).catch(function(){})}document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,60000)})()</script>
 </body>
 </html>
